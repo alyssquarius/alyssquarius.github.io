@@ -1,0 +1,88 @@
+[hidden] { display: none !important; }
+body { cursor: auto; }
+body :is(a,button,label[for]):not(:disabled) { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+:where(input,textarea):focus-visible { outline-offset: 1px; }
+html:has(dialog[open]) { overflow: hidden; }
+#starCanvas, #petals, #cursor, #cursorRing { pointer-events: none; }
+#cursor, #cursorRing { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.using-pointer #cursor, body.using-pointer #cursorRing { display: block; }
+  body.using-pointer:not(:has(dialog[open])) { cursor: none; }
+  #cursorRing { transition: left .12s ease-out, top .12s ease-out; }
+  body:has(dialog[open]) :is(#cursor,#cursorRing) { display: none; }
+}
+#toast {
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.5;
+  font-size: .87rem;
+  letter-spacing: .025em;
+  z-index: 900;
+  bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+#musicBtn {
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  width: 44px;
+  height: 44px;
+}
+#musicBtn[aria-busy=true] { opacity: .72; }
+.ch-back { min-height: 44px; font-size: .76rem; letter-spacing: .2em; }
+.ch-page { padding-block: clamp(1.2rem,5vw,4rem) 6rem; }
+@media (max-width: 600px) {
+  .ch-page { padding-inline: clamp(1rem,5vw,1.6rem); }
+  .ch-back { margin-bottom: 1.5rem; }
+  input,textarea { font-size: max(16px,1rem); }
+}
+.album-gate {
+  max-width: 28rem;
+  margin: 0 auto;
+  min-height: 100svh;
+  padding: 3rem 1.5rem;
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 1.15rem;
+  line-height: 1.55;
+}
+.album-gate h1 { font: italic 400 2.8rem/1.15 'Cormorant Garamond',serif; color: var(--gold-light); }
+.album-gate input, .album-gate button, .album-exit {
+  background: var(--mid);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: .7rem 1rem;
+  font: inherit;
+  min-height: 44px;
+}
+.album-gate form, .album-gate label { display: grid; gap: .7rem; }
+.album-gate input { width: 100%; min-width: 0; color: var(--cream); font-size: 1rem; }
+.album-gate a { color: var(--gold); }
+.album-gate button:hover, .album-exit:hover { background: var(--gold); color: var(--deep); }
+.album-exit { position: absolute; top: clamp(1.2rem,5vw,4rem); right: 1.5rem; font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+  #petals, .sparkle { display: none; }
+  .reveal { opacity: 1; transform: none; }
+}
+#capsule-entries article { padding: 1.2rem; background: var(--surface); margin-block: .6rem; }
+#capsule-entries article p { white-space: pre-wrap; overflow-wrap: anywhere; font: italic 1.2rem/1.6 'Cormorant Garamond',serif; margin-block: .7rem; }
+#capsule-entries summary { cursor: pointer; padding-block: .85rem; color: var(--gold-light); }
+.ch-page :is(button,a):not(:disabled) { cursor: pointer !important; }
+#letter-text { overflow-wrap: anywhere; }
+/* Keep the music control clear of captions and coupon actions on narrow screens. */
+@media (max-width: 1080px) {
+  #musicBtn { position: absolute; top: clamp(1.2rem,5vw,4rem); bottom: auto; }
+  body:has(.album-exit) #musicBtn { right: 6.6rem; }
+  body[data-page=home] #musicBtn { top: .85rem; }
+}

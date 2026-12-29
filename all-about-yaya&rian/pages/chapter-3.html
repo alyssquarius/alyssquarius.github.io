@@ -160,16 +160,17 @@ body{background:var(--deep);color:var(--text);font-family:'Jost',sans-serif;font
   .card-text{font-size:1rem;}
 }
 </style>
+<link rel="stylesheet" href="../shared.css">
 </head>
-<body>
+<body data-page="reasons">
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 <canvas id="starCanvas"></canvas>
 <div class="petals-container" id="petals"></div>
 <div class="toast" id="toast"></div>
 
-<main class="ch-page">
-  <a href="../index.html" class="ch-back">Kembali</a>
+<main class="ch-page" data-private hidden>
+  <a href="../index.html#chapters" class="ch-back">Kembali</a>
   <div class="ch-page-label">Chapter 03 — Soft Talk</div>
   <h2 class="ch-page-title">Alasan</h2>
   <p class="ch-intro">Ada 10 alasan yang aku simpan untukmu. Buka satu per satu ya ✦</p>
@@ -193,9 +194,9 @@ body{background:var(--deep);color:var(--text);font-family:'Jost',sans-serif;font
   <div class="swipe-hint">geser atau tap tombol untuk berpindah ✦</div>
 
   <div class="nav-wrap">
-    <button class="nav-btn" id="btn-prev" onclick="goTo(current-1)">← Prev</button>
+    <button class="nav-btn" id="btn-prev" >← Prev</button>
     <span class="nav-center" id="nav-center">1 dari 10</span>
-    <button class="nav-btn" id="btn-next" onclick="goNext()">Next →</button>
+    <button class="nav-btn" id="btn-next" >Next →</button>
   </div>
 
   <!-- FINAL -->
@@ -203,7 +204,7 @@ body{background:var(--deep);color:var(--text);font-family:'Jost',sans-serif;font
     <div class="final-card">
       <div class="final-icon">✨</div>
       <div class="final-title">Masih banyak lagi...</div>
-      <p class="final-text">Sebenernya masih banyak alasan lainnya yang nggak bisa aku tulis semua di sini.<br/><br/>Yang paling penting — aku sayang kamu, titik. 🤍</p>
+      <p class="final-text"></p>
       <a href="chapter-4.html" class="ch-next-page"><span>Lanjut ke Chapter 04 ✦</span></a>
     </div>
   </div>
@@ -215,59 +216,13 @@ body{background:var(--deep);color:var(--text);font-family:'Jost',sans-serif;font
   </div>
 </button>
 
+<script src="../shared.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../access.js"></script>
 <script>
-const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
-(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
-const sp=['✦','✧','★','✸','✺'];
-document.addEventListener('click',e=>{const el=document.createElement('div');el.className='sparkle';el.textContent=sp[Math.floor(Math.random()*sp.length)];el.style.left=e.clientX+'px';el.style.top=e.clientY+'px';el.style.color='hsl('+(38+Math.random()*20)+','+(60+Math.random()*30)+'%,'+(60+Math.random()*20)+'%)';document.body.appendChild(el);setTimeout(()=>el.remove(),700);});
-const cv=document.getElementById('starCanvas'),cx=cv.getContext('2d');let W,H,stars=[],ss=[];
-function ic(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:200},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,a:Math.random(),sp:Math.random()*.003+.001,ph:Math.random()*Math.PI*2}));}
-function ds(t){cx.clearRect(0,0,W,H);for(const s of stars){const al=s.a*(.5+.5*Math.sin(t*s.sp*60+s.ph));cx.beginPath();cx.arc(s.x,s.y,s.r,0,Math.PI*2);cx.fillStyle='rgba(232,213,163,'+al+')';cx.fill();}
-for(let i=ss.length-1;i>=0;i--){const s=ss[i];s.x+=s.vx;s.y+=s.vy;s.life--;const al=s.life/s.ml,g=cx.createLinearGradient(s.x,s.y,s.x-s.vx*12,s.y-s.vy*12);g.addColorStop(0,'rgba(232,213,163,'+al+')');g.addColorStop(1,'rgba(232,213,163,0)');cx.beginPath();cx.strokeStyle=g;cx.lineWidth=1.5;cx.moveTo(s.x,s.y);cx.lineTo(s.x-s.vx*12,s.y-s.vy*12);cx.stroke();if(s.life<=0)ss.splice(i,1);}
-if(Math.random()<.004&&ss.length<3){const a=-Math.PI/6+(Math.random()-.5)*.4;ss.push({x:Math.random()*W,y:Math.random()*H*.5,vx:Math.cos(a)*8,vy:Math.sin(a)*8+4,life:60,ml:60});}requestAnimationFrame(ds);}
-ic();addEventListener('resize',ic);requestAnimationFrame(ds);
-const pc=document.getElementById('petals');
-function cp(){const p=document.createElement('div');p.className='petal';const sz=4+Math.random()*6;p.style.left=Math.random()*100+'vw';p.style.width=sz+'px';p.style.height=(sz*1.4)+'px';p.style.background='rgba('+(181+Math.random()*20)+','+(99+Math.random()*20)+','+(106+Math.random()*10)+',.4)';const dur=8+Math.random()*8;p.style.animationDuration=dur+'s';p.style.animationDelay=Math.random()*5+'s';pc.appendChild(p);setTimeout(()=>p.remove(),(dur+5)*1000);}
-setInterval(cp,600);for(let i=0;i<8;i++)cp();
-const toastEl=document.getElementById('toast');let tt;
-function showToast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3000);}
-
-// MUSIC via parent
-function updateEq(p){const e=document.getElementById('eq');p?e.classList.remove('paused'):e.classList.add('paused');}
-window.addEventListener('message',function(e){if(!e.data||e.data.type!=='MUSIC_STATUS')return;updateEq(e.data.playing);});
-window.addEventListener('load',()=>{if(window.parent!==window)window.parent.postMessage({type:'GET_STATUS'},'*');});
-document.getElementById('musicBtn').addEventListener('click',()=>{
-  if(window.parent!==window){window.parent.postMessage({type:'MUSIC_TOGGLE'},'*');showToast("♪ Keshi — It's You");}
-});
-document.addEventListener('click',function(e){
-  const link=e.target.closest('a');
-  if(!link)return;
-  const href=link.getAttribute('href');
-  if(!href||href.startsWith('#')||href.startsWith('javascript'))return;
-  if(window.parent!==window){
-    e.preventDefault();
-    const url=new URL(href,window.location.href).href;
-    window.parent.postMessage({type:'NAVIGATE',url},'*');
-  }
-});
-</script>
-
-<script>
-const REASONS=[
-  {icon:'🌅',text:'Senyummu yang bisa bikin hari aku langsung cerah'},
-  {icon:'😄',text:'Caramu ketawa sampai mata mengecil — itu salah satu hal paling cute yang pernah aku lihat'},
-  {icon:'🤝',text:'Kamu selalu ada di saat aku butuh, tanpa harus diminta'},
-  {icon:'🎵',text:'Suaramu yang bikin tenang, bahkan di hari-hari yang paling capek sekalipun'},
-  {icon:'💌',text:'Perhatian kecil yang kamu kasih tanpa diminta — hal-hal kecil yang sebenernya besar banget buat aku'},
-  {icon:'👁️',text:'Cara kamu lihat aku — seperti aku berharga, seperti aku cukup'},
-  {icon:'👂',text:'Kamu nggak pernah bosan dengerin aku, bahkan hal-hal yang mungkin nggak penting'},
-  {icon:'🏠',text:'Kamu adalah rumah yang aku pilih setiap hari — tempat paling nyaman yang aku punya'},
-  {icon:'☁️',text:'Caramu bikin hal berat jadi terasa ringan, itu bukan hal kecil'},
-  {icon:'✨',text:'Setiap hari sama kamu selalu ada hal baru yang bikin aku makin sayang'},
-];
-
+Album.ready(async () => {
+const {items: REASONS, closing} = await Album.story('reasons');
+document.querySelector('.final-text').textContent = closing;
 let current=0;
 let seen=new Array(REASONS.length).fill(false);
 let tapped=new Array(REASONS.length).fill(false);
@@ -282,18 +237,18 @@ REASONS.forEach((r,i)=>{
   const card=document.createElement('div');
   card.className='reason-card';
   card.id='card-'+i;
-  card.innerHTML=
-    '<div class="card-num">'+String(i+1).padStart(2,'0')+'</div>'+
-    '<span class="card-icon">'+r.icon+'</span>'+
-    '<p class="card-text">'+r.text+'</p>'+
-    '<span class="tap-hint">tap untuk sentuhan ✦</span>';
+  card.innerHTML = '<div class="card-num"></div><span class="card-icon"></span><p class="card-text"></p><span class="tap-hint">tap untuk sentuhan ✦</span>';
+  card.querySelector('.card-num').textContent = String(i+1).padStart(2,'0');
+  card.querySelector('.card-icon').textContent = r.icon;
+  card.querySelector('.card-text').textContent = r.text;
   card.addEventListener('click',()=>tapCard(i));
   track.appendChild(card);
 });
 
 // Build dots
 REASONS.forEach((_,i)=>{
-  const dot=document.createElement('div');
+  const dot=document.createElement('button');
+  dot.setAttribute('aria-label','Alasan '+(i+1));
   dot.className='dot'+(i===0?' active seen':'');
   dot.id='dot-'+i;
   dot.addEventListener('click',()=>{
@@ -369,6 +324,9 @@ function showFinal(){
   },500);
 }
 
+document.getElementById('btn-prev').onclick=()=>goTo(current-1);
+document.getElementById('btn-next').onclick=goNext;
+
 // SWIPE touch
 let touchStartX=0,touchStartY=0;
 const vp=document.getElementById('slider-viewport');
@@ -389,6 +347,7 @@ document.addEventListener('keydown',e=>{
 });
 
 updateUI();
+});
 </script>
 </body>
 </html>
