@@ -29,31 +29,53 @@ body{background:var(--deep);color:var(--text);font-family:'Jost',sans-serif;font
 .eq.paused .eq-bar{animation-play-state:paused;height:8px;}
 
 /* Coupon deck */
-.ch-page{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:clamp(2rem,8vw,6rem) clamp(1.25rem,4vw,2rem) 6rem;}
-.ch-back{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:clamp(1.5rem,5vw,3rem);transition:color .2s;}
+.ch-page{position:relative;z-index:1;max-width:960px;margin:0 auto;padding-inline:clamp(1.25rem,4vw,2rem);}
+.ch-page .ch-back{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:clamp(1.5rem,6svh,3rem);transition:color .2s;}
+/* Leave space above the chapter like the original album, except on short screens. */
+@media(min-height:650px){
+  body[data-page=coupons]{--deck-top:clamp(3rem,8svh,5rem)}
+  body[data-page=coupons] .ch-page{padding-top:var(--deck-top)}
+  body[data-page=coupons] .album-exit{top:var(--deck-top)}
+}
+@media(min-height:650px) and (max-width:1080px){
+  body[data-page=coupons] main:not([hidden])~#musicBtn{top:var(--deck-top)}
+}
 .ch-back:hover{color:var(--gold);}
 .ch-back::before{content:'←';}
 .ch-page-label{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
-.ch-page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.3rem,5vw,3rem);font-weight:300;color:var(--cream);margin-bottom:clamp(1.25rem,4vw,2.5rem);}
-.coupon-intro{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--cream);}
-#coupon-summary{text-align:center;font-size:.92rem;color:var(--muted);letter-spacing:.04em;margin:.5rem 0 1.8rem;}
+.ch-page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.25rem,5vw,3rem);font-weight:300;color:var(--cream);margin-bottom:clamp(1.5rem,5svh,2.5rem);}
+.ch-page-title em{color:var(--gold-light);}
+.heart-line{width:2em;height:.9em;vertical-align:middle;color:#de929d;overflow:visible;}
+.coupon-intro{text-align:center;text-wrap:balance;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.13rem,3vw,1.3rem);color:var(--cream);}
+#coupon-summary{text-align:center;font-size:.92rem;color:#bcb0c5;letter-spacing:.04em;margin:.5rem 0 2rem;}
 #coupon-retry{display:block;width:fit-content;margin:0 auto;padding-inline:1.5rem;}
 #coupon-retry[hidden]{display:none;}
 
 .coupon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;}
-.coupon-card{display:flex;flex-direction:column;position:relative;background:var(--mid);border:1px solid rgba(201,169,110,0.15);transition:border-color .3s,transform .2s;}
-.coupon-card:not(.used):hover{border-color:rgba(201,169,110,0.4);transform:translateY(-2px);}
-.coupon-body{display:flex;align-items:flex-start;gap:.8rem;flex:1;padding:1.5rem 1.25rem 1.15rem;}
+.coupon-card{display:flex;flex-direction:column;position:relative;background:var(--mid);border:1px solid rgba(201,169,110,.23);transition:border-color .25s,transform .25s;}
+@media(hover:hover){
+  .coupon-card:not(.used):hover{border-color:var(--gold);transform:translateY(-3px);}
+}
+.coupon-card:not(.used):active{transform:translateY(1px);}
+.coupon-body{position:relative;display:flex;align-items:center;gap:.8rem;flex:1;padding:1.5rem 1.25rem;}
 .coupon-icon{width:44px;height:44px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.15);border-radius:50%;display:grid;place-items:center;font-size:1.3rem;flex-shrink:0;}
 .coupon-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--cream);}
 .coupon-desc{font-size:.92rem;color:#bcb0c5;line-height:1.5;margin-top:.3rem;}
-.coupon-action{padding:.9rem 0;margin:0 1.25rem;border-top:1px dashed rgba(201,169,110,.28);text-align:center;}
+/* Align the punched tear lines across a row even when one ticket has a stamp. */
+@supports(grid-template-rows:subgrid){
+  .coupon-card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;}
+}
+.coupon-tear{position:absolute;inset:auto 0 0;border-top:1px dashed rgba(201,169,110,.33);pointer-events:none;}
+.coupon-tear::before,.coupon-tear::after{content:'';position:absolute;top:-8px;width:8px;height:15px;border:1px solid rgba(201,169,110,.25);background:var(--deep);}
+.coupon-tear::before{left:-1px;border-left:0;border-radius:0 9px 9px 0;}
+.coupon-tear::after{right:-1px;border-right:0;border-radius:9px 0 0 9px;}
+.coupon-action{display:grid;align-items:center;padding:.9rem 1.25rem;text-align:center;}
 button{min-height:44px;cursor:pointer;font:inherit;}
 button:disabled{cursor:wait;}
 :focus-visible{outline:2px solid var(--gold-light);outline-offset:4px;}
 .coupon-btn{width:100%;background:transparent;border:1px solid rgba(201,169,110,.42);color:var(--gold-light);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;padding:.6rem;transition:background .2s;}
 .coupon-card .coupon-btn::after{content:"";position:absolute;inset:0;}
-.coupon-btn:hover,.coupon-btn:focus-visible{background:rgba(201,169,110,.08);}
+.coupon-btn:hover,.coupon-btn:focus-visible{background:rgba(201,169,110,.1);border-color:var(--gold);}
 .coupon-stamp{display:inline-block;border:2px solid var(--rose);color:#efb5b5;font-size:.74rem;font-weight:400;letter-spacing:.25em;text-transform:uppercase;padding:.25rem .8rem;transform:rotate(-5deg);}
 .coupon-status{margin-top:.8rem;line-height:1.5;font-size:.9rem;color:var(--text);}
 .coupon-status time{display:block;color:var(--gold-light);}
@@ -74,13 +96,17 @@ html.ticket-open,html.ticket-open body{overflow:hidden;overscroll-behavior:none;
 .ticket-scroll:focus-visible{outline-offset:-3px;}
 @media(prefers-reduced-motion:no-preference){
   .ticket-modal[open]{animation:ticketIn .3s ease-out;}
+  .heart-line path{stroke-dasharray:1;animation:handwrite 1.35s ease-out;}
 }
+@keyframes handwrite{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
 @keyframes ticketIn{from{opacity:0;transform:scale(.97) translateY(12px);}to{opacity:1;transform:none;}}
-.ticket-top{background:linear-gradient(135deg,#1a0a2e,#2d1b4e);padding:1.65rem 1.35rem 1.35rem;text-align:center;position:relative;}
+/* Keep the cinema ticket's striped stock, with film perforations at the edges. */
+.ticket-top{background:linear-gradient(135deg,#1a0a2e,#38223d);padding:1.65rem 1.35rem 1.35rem;text-align:center;position:relative;}
 .ticket-top::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(201,169,110,0.03) 8px,rgba(201,169,110,0.03) 16px);}
-.ticket-cinema{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.75rem;position:relative;}
+.ticket-top::after{content:'';position:absolute;inset:15px 7px;--film:repeating-linear-gradient(to bottom,rgba(232,213,163,.26) 0 6px,transparent 6px 14px);background:var(--film) left / 4px 100% no-repeat,var(--film) right / 4px 100% no-repeat;pointer-events:none;}
+.ticket-cinema{font-size:.7rem;letter-spacing:.23em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.75rem;position:relative;text-wrap:balance;}
 .ticket-icon{font-size:2.7rem;display:block;margin-bottom:.5rem;position:relative;}
-.ticket-valid{font-size:.7rem;letter-spacing:.23em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.35rem;position:relative;}
+.ticket-valid{font-size:.7rem;letter-spacing:.23em;text-transform:uppercase;color:#f2b5be;margin-bottom:.35rem;position:relative;}
 .ticket-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:400;color:var(--cream);line-height:1.1;position:relative;}
 .ticket-subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--text);margin-top:.35rem;position:relative;}
 .ticket-perf{border-top:2px dashed rgba(201,169,110,.3);position:relative;}
@@ -101,14 +127,17 @@ html.ticket-open,html.ticket-open body{overflow:hidden;overscroll-behavior:none;
 .btn-claim:hover{background:var(--gold-light);}
 .btn-cancel{background:transparent;border:1px solid rgba(201,169,110,.4);color:var(--text);}
 .btn-cancel:hover{border-color:var(--gold);color:var(--gold);}
-.ticket-stars{position:absolute;top:.4rem;right:.75rem;font-size:.7rem;color:rgba(201,169,110,.4);letter-spacing:.1em;}
 @media(max-height:500px){
   .ticket-buttons{flex-direction:row;padding:.7rem;flex-wrap:wrap;}
   .ticket-buttons button{flex:auto;padding:.55rem;letter-spacing:.06em;}
-  .ticket-top{padding:1.1rem 1rem .8rem;}
-  .ticket-icon{font-size:1.8rem;}
-  .ticket-info{padding:.9rem 1rem;}
+  .ticket-top{padding:.8rem 1.25rem;}
+  .ticket-icon{font-size:1.55rem;display:inline;margin:0 .4rem 0 0;vertical-align:middle;}
+  .ticket-cinema{margin-bottom:.25rem;}
+  .ticket-valid{display:inline;}
+  .ticket-title{font-size:1.6rem;}
+  .ticket-info{padding:.8rem 1rem;gap:.6rem;}
 }
+@media(max-width:340px){.heart-line{display:none;}}
 </style>
 <link rel="stylesheet" href="../shared.css">
 </head>
@@ -122,7 +151,11 @@ html.ticket-open,html.ticket-open body{overflow:hidden;overscroll-behavior:none;
 <main class="ch-page" hidden>
   <a href="../index.html#chapters" class="ch-back">Kembali</a>
   <div class="ch-page-label">Chapter 04 — Playful</div>
-  <h1 class="ch-page-title">Coupon Deck</h1>
+  <h1 class="ch-page-title">Coupon <em>Deck</em>
+    <svg class="heart-line" aria-hidden="true" viewBox="0 0 100 45" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path pathLength="1" d="M2 24C19 17 37 18 56 34C42 22 29 9 39 5C44 3 50 9 50 15C54 4 64 0 67 8C70 16 60 24 52 32C42 42 38 38 47 32C65 20 80 22 98 14"/>
+    </svg>
+  </h1>
   <p class="coupon-intro">Tiap kupon bisa dipakai lagi 30 hari setelah diklaim, ayang ✦</p>
   <p id="coupon-summary" role="status" tabindex="-1">Memuat kupon…</p>
   <button id="coupon-retry" class="coupon-btn" hidden>Coba lagi</button>
@@ -137,6 +170,7 @@ html.ticket-open,html.ticket-open body{overflow:hidden;overscroll-behavior:none;
         <h2 class="coupon-name"></h2>
         <p class="coupon-desc"></p>
       </div>
+      <span class="coupon-tear" aria-hidden="true"></span>
     </div>
     <div class="coupon-action">
       <button class="coupon-btn" aria-haspopup="dialog">Gunakan Kupon</button>
@@ -152,7 +186,6 @@ html.ticket-open,html.ticket-open body{overflow:hidden;overscroll-behavior:none;
   <div class="ticket">
     <div class="ticket-scroll" tabindex="0" autofocus aria-label="Rincian tiket" role="region">
       <div class="ticket-top">
-        <div class="ticket-stars" aria-hidden="true">✦ ✦ ✦</div>
         <div class="ticket-cinema">Yaya &amp; Rian Special Cinema</div>
         <span class="ticket-icon" id="tkt-icon" aria-hidden="true"></span>
         <div class="ticket-valid">✦ Kupon Valid ✦</div>
@@ -185,7 +218,7 @@ html.ticket-open,html.ticket-open body{overflow:hidden;overscroll-behavior:none;
   </div>
 </button>
 
-<script src="../shared.js"></script>
+<script src="../shared.js?v=rose1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../access.js"></script>
 <script src="coupons.js"></script>

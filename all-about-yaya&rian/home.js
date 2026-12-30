@@ -16,13 +16,13 @@
     rememberEntry();
     cover.close();
     document.documentElement.classList.remove('showing-cover');
-    document.getElementById('chapter-title').focus({ preventScroll: true });
+    document.getElementById('hero-title').focus({ preventScroll: true });
     if (withMusic) window.AlbumMusic.start();
     else window.AlbumMusic?.silence();
   }
 
   function showCover() {
-    if (location.hash === '#chapters') {
+    if (['#chapters', '#together', '#top'].includes(location.hash)) {
       rememberEntry();
       return;
     }
@@ -32,9 +32,10 @@
       // The album can still be opened without storage permission.
     }
     if (typeof cover.showModal !== 'function') return;
-    document.getElementById('enterBtn').hidden = !window.AlbumMusic;
-    document.getElementById('enterBtn').addEventListener('click', () => enter(true));
-    document.getElementById('silentBtn').addEventListener('click', () => enter(false));
+    document.getElementById('musicChoice').hidden = !window.AlbumMusic;
+    document.getElementById('enterBtn').addEventListener('click', () => {
+      enter(window.AlbumMusic && document.getElementById('withMusic').checked);
+    });
     cover.addEventListener('cancel', event => {
       event.preventDefault();
       enter(false);
@@ -96,7 +97,7 @@
   messageButton.addEventListener('click', () => {
     message.hidden = !message.hidden;
     messageButton.setAttribute('aria-expanded', String(!message.hidden));
-    messageButton.textContent = message.hidden ? 'Baca pesan Rian' : 'Tutup pesan';
+    document.getElementById('messageLabel').textContent = message.hidden ? 'Baca pesan Rian' : 'Tutup pesan';
     if (!message.hidden) message.scrollIntoView({ block: 'nearest' });
   });
 

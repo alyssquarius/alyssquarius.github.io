@@ -6,144 +6,25 @@
 <meta name="theme-color" content="#0E0B12"/>
 <title>All About — Yaya &amp; Rian</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Jost:wght@200;300;400&amp;display=swap" rel="stylesheet"/>
-<style>
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-:root {
-  --gold:#C9A96E; --gold-light:#E8D5A3; --rose:#B5636A; --rose-dark:#7A3B40;
-  --deep:#0E0B12; --mid:#1A1425; --surface:#231B30; --cream:#F5EDD9;
-  --text:#EDE4D3; --muted:#B3A7B8; --line:rgba(201,169,110,.18);
-  --serif:'Cormorant Garamond', Georgia, serif;
-}
-html { scroll-padding-bottom:5rem; }
-body { background:var(--deep); color:var(--text); font-family:'Jost',sans-serif; font-weight:300; }
-button { font:inherit; color:inherit; background:none; border:none; cursor:pointer; min-height:44px; }
-:is(a, button):focus-visible { outline:2px solid var(--gold-light); outline-offset:4px; }
-em { color:var(--gold-light); }
-.cursor { position:fixed; width:8px; height:8px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
-.cursor-ring { position:fixed; width:30px; height:30px; border:1px solid rgba(201,169,110,.4); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all .12s ease-out; }
-#starCanvas, .petals-container { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:hidden; }
-.sparkle { position:fixed; pointer-events:none; z-index:9997; font-size:16px; animation:sparklePop .6s ease forwards; }
-@keyframes sparklePop {
-  0% { opacity:1; transform:scale(0) rotate(-20deg); }
-  50% { opacity:1; transform:scale(1.2) rotate(10deg); }
-  100% { opacity:0; transform:scale(.8) rotate(20deg) translateY(-30px); }
-}
-.petal { position:absolute; top:-40px; border-radius:60% 40% 60% 40%; animation:petalFall linear infinite; opacity:0; }
-@keyframes petalFall {
-  0% { transform:translateY(0) rotate(0deg); opacity:0; }
-  5% { opacity:1; } 90% { opacity:.5; }
-  100% { transform:translateY(110vh) rotate(720deg); opacity:0; }
-}
-.toast { position:fixed; bottom:5rem; left:50%; transform:translateX(-50%) translateY(20px); background:var(--surface); border:1px solid var(--line); color:var(--cream); padding:.75rem 1.5rem; font-size:.9rem; opacity:0; transition:all .3s; pointer-events:none; z-index:200; width:max-content; max-width:90%; text-align:center; }
-.toast.show { opacity:1; transform:translateX(-50%); }
-.music-btn { position:fixed; bottom:1.25rem; right:1.25rem; width:44px; height:44px; background:var(--surface); border:1px solid rgba(201,169,110,.3); border-radius:50%; display:flex; align-items:center; justify-content:center; z-index:100; }
-.music-btn:hover { border-color:var(--gold); }
-.eq { display:flex; gap:2px; align-items:flex-end; height:16px; }
-.eq-bar { width:3px; height:8px; background:var(--gold); border-radius:1px; animation:eqAnim 1s ease-in-out infinite; }
-.eq-bar:nth-child(2) { animation-delay:.2s; }
-.eq-bar:nth-child(3) { animation-delay:.4s; }
-@keyframes eqAnim { 0%,100% { height:4px; } 50% { height:14px; } }
-.eq.paused .eq-bar { animation:none; }
-[hidden] { display:none !important; }
-
-/* Halaman pembuka */
-.showing-cover, .showing-cover body { overflow:hidden; }
-.showing-cover :is(main, .music-btn) { visibility:hidden; }
-.play-prompt {
-  position:fixed; inset:0; width:100%; height:100%; height:100dvh;
-  max-width:none; max-height:none; border:0; background:transparent; color:var(--cream);
-  overflow-y:auto; overscroll-behavior:contain; text-align:center;
-}
-.play-prompt[open] { display:flex; }
-.play-prompt::backdrop { background:rgba(14,11,18,.45); }
-.play-prompt-inner { margin:auto; width:100%; padding:2rem 1.25rem; }
-.play-prompt-tag, .section-label {
-  font-size:.76rem; letter-spacing:.27em; text-transform:uppercase;
-  color:var(--gold); margin-bottom:1rem; font-weight:400;
-}
-.play-prompt-title { font:300 clamp(2.65rem,8vw,5rem)/1.08 var(--serif); }
-.play-prompt-sub { color:var(--muted); font-size:.86rem; letter-spacing:.16em; text-transform:uppercase; margin:.85rem 0 2.25rem; }
-.play-prompt-btn, .unlock-btn {
-  display:block; margin:0 auto; padding:.9rem clamp(.75rem,5vw,2rem);
-  border:1px solid var(--gold); color:var(--gold-light); letter-spacing:.14em;
-  font-size:.8rem; font-weight:400; text-transform:uppercase;
-  transition:background .25s, color .25s;
-}
-:is(.play-prompt-btn, .unlock-btn):is(:hover,:active) { color:var(--deep); background:var(--gold); }
-.silent-btn { margin-top:.5rem; padding:.6rem 1rem; color:var(--muted); font-size:.95rem; }
-.silent-btn:is(:hover,:active) { color:var(--gold-light); text-decoration:underline; text-underline-offset:.25em; }
-
-/* Daftar bab */
-main { position:relative; z-index:1; max-width:960px; padding:0 clamp(1.25rem,4vw,2rem) 6rem; margin:0 auto; }
-.section { padding-top:clamp(3rem,7vw,5rem); text-align:center; }
-.section-title { font:300 clamp(2.1rem,5.5vw,3.35rem)/1.08 var(--serif); color:var(--cream); margin-bottom:clamp(1.5rem,4vw,2.4rem); text-wrap:balance; }
-.chapters-grid, .countdown-grid {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; text-align:left;
-  background:var(--line); border:1px solid var(--line);
-}
-.chapter-card {
-  background:var(--mid); padding:clamp(1.25rem,4vw,2rem); position:relative;
-  transition:background .25s; text-decoration:none; display:flex; flex-direction:column; color:inherit;
-}
-a.chapter-card:is(:hover,:active,:focus-visible) { background:var(--surface); z-index:1; }
-.ch-num { font:300 4rem/1 var(--serif); color:rgba(201,169,110,.14); position:absolute; top:.6rem; right:1.25rem; user-select:none; }
-.ch-title { font:400 clamp(1.65rem,3.6vw,2rem)/1.1 var(--serif); color:var(--cream); margin-bottom:.65rem; position:relative; }
-.ch-desc { font-size:.95rem; color:var(--muted); line-height:1.55; position:relative; }
-.ch-open { margin-top:auto; padding-top:1.25rem; font-size:.75rem; letter-spacing:.17em; text-transform:uppercase; color:var(--gold-light); }
-.locked-list { list-style:none; border-top:1px solid var(--line); text-align:left; }
-.locked {
-  display:grid; align-items:baseline; grid-template-columns:auto 1fr auto;
-  column-gap:clamp(.7rem,3vw,1.5rem); padding:1.3rem 0;
-  background:none; border-bottom:1px solid var(--line);
-}
-.locked .ch-num { position:static; font-size:1.25rem; color:var(--gold); }
-.locked .ch-title { font-size:1.4rem; margin-bottom:.35rem; }
-.locked .ch-desc { grid-column:2; font-size:.9rem; }
-.locked-badge { grid-area:1/3; color:var(--muted); font-size:.8rem; }
-
-/* Waktu bersama */
-.countdown-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
-.cd-cell { background:var(--mid); padding:clamp(1.25rem,4vw,2.25rem) 0; text-align:center; }
-.cd-num { font:300 clamp(2rem,8vw,4.75rem)/1 var(--serif); color:var(--gold-light); display:block; font-variant-numeric:tabular-nums; }
-.cd-label { display:block; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:.6rem; }
-.cd-bar-wrap { background:var(--line); height:4px; margin:1.5rem 0 .6rem; }
-.cd-bar { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-light)); width:0; }
-.cd-status { font-size:.9rem; color:var(--muted); }
-.unlock-btn { margin-top:2rem; }
-.message-box { margin-top:1.5rem; background:var(--surface); border:1px solid var(--line); padding:clamp(1.5rem,5vw,3rem); }
-.message-text { font:italic 400 clamp(1.2rem,3vw,1.4rem)/1.6 var(--serif); color:var(--cream); max-width:46ch; margin:auto; }
-.message-sig { margin-top:1.5rem; font-size:.9rem; letter-spacing:.12em; color:var(--gold-light); }
-@media (max-width:38rem) {
-  .chapters-grid { grid-template-columns:1fr; }
-  .ch-open { padding-top:.75rem; }
-  .ch-num { font-size:3.3rem; }
-}
-@media (max-width:24rem) {
-  .locked { grid-template-columns:auto 1fr; }
-  .locked-badge { grid-area:auto; grid-column:2; margin-top:.5rem; }
-  .cd-label { letter-spacing:.04em; }
-}
-@media (max-height:28rem) {
-  .play-prompt-inner, .section { padding-top:1.25rem; }
-  .play-prompt-inner { padding-bottom:1rem; }
-  .play-prompt-title { font-size:2.4rem; }
-  .play-prompt-tag, .play-prompt-sub { margin-bottom:1rem; }
-}
-@media (prefers-reduced-motion:no-preference) {
-  .play-prompt[open] .play-prompt-inner, .message-box:not([hidden]) { animation:fadeUp .45s ease both; }
-  @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
-}
-</style>
+<link rel="stylesheet" href="home.css"/>
 <link rel="stylesheet" href="shared.css"/>
 </head>
 <body data-page="home">
 <dialog class="play-prompt" id="playPrompt" aria-labelledby="cover-title">
   <div class="play-prompt-inner">
-    <p class="play-prompt-tag">I Love U The Mosttt 🤍</p>
-    <p class="play-prompt-title" id="cover-title">"All About"<br/><em>Yaya &amp; Rian</em></p>
-    <p class="play-prompt-sub">23 Maret 2025</p>
-    <button class="play-prompt-btn" id="enterBtn" type="button" autofocus>Masuk dengan musik</button>
-    <button class="silent-btn" id="silentBtn" type="button">Tanpa musik</button>
+    <p class="hero-tag">I Love U The Mosttt <span aria-hidden="true">🤍</span></p>
+    <p class="hero-title" id="cover-title"><span>"All About"</span><br/><em>Yaya &amp; Rian</em></p>
+    <p class="hero-date" lang="en">23 March 2025</p>
+    <svg class="love-line" viewBox="0 0 208 38" fill="none" aria-hidden="true">
+      <path pathLength="1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" d="M2 22C53 13 84 9 111 31C96 20 84 11 92 6C98 2 104 10 104 15C108 3 120 1 121 9C122 16 112 23 106 29C95 38 89 33 102 27C135 11 160 16 206 14"/>
+    </svg>
+    <button type="button" class="play-prompt-btn" id="enterBtn" aria-label="Click here, masuk ke album">
+      <span aria-hidden="true" lang="en">✦ Click here ✦</span>
+    </button>
+    <label class="music-choice" id="musicChoice">
+      <input type="checkbox" id="withMusic"/>
+      <span class="switch" aria-hidden="true"></span> Dengan musik
+    </label>
   </div>
 </dialog>
 
@@ -157,71 +38,91 @@ a.chapter-card:is(:hover,:active,:focus-visible) { background:var(--surface); z-
 <div class="toast" id="toast" role="status"></div>
 
 <main>
-  <section class="section" id="chapters" aria-labelledby="chapter-title">
-    <p class="section-label">Yaya &amp; Rian</p>
-    <h1 class="section-title" id="chapter-title" tabindex="-1">Mau buka yang mana, <em>ayang?</em></h1>
-    <nav class="chapters-grid" aria-label="Bab yang bisa dibuka">
-      <a href="pages/chapter-2.html" class="chapter-card">
-        <span class="ch-num" aria-hidden="true">02</span>
-        <h2 class="ch-title">Galeri Kita</h2>
-        <p class="ch-desc">Lihat lagi foto-foto gemas kita atau simpan yang baru, hihi.</p>
-        <span class="ch-open">✦ Buka galeri</span>
-      </a>
-      <a href="pages/chapter-4.html" class="chapter-card">
-        <span class="ch-num" aria-hidden="true">04</span>
-        <h2 class="ch-title">Kupon Buat Ayang</h2>
-        <p class="ch-desc">Pilih yang ayang mau. Tiap kupon bisa dipakai lagi setelah 30 hari.</p>
-        <span class="ch-open">✦ Pilih kupon</span>
-      </a>
+  <section id="top" class="hero" aria-labelledby="hero-title">
+    <p class="hero-tag">I Love U The Mosttt <span aria-hidden="true">🤍</span></p>
+    <h1 class="hero-title" id="hero-title" tabindex="-1"><span>"All About"</span><br/><em>Yaya &amp; Rian</em></h1>
+    <p class="hero-date" lang="en">23 March 2025</p>
+    <svg class="love-line" viewBox="0 0 208 38" fill="none" aria-hidden="true">
+      <path pathLength="1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" d="M2 22C53 13 84 9 111 31C96 20 84 11 92 6C98 2 104 10 104 15C108 3 120 1 121 9C122 16 112 23 106 29C95 38 89 33 102 27C135 11 160 16 206 14"/>
+    </svg>
+    <nav class="shortcuts" aria-label="Bab yang sudah bisa dibuka">
+      <a href="pages/chapter-2.html">Galeri Kita</a>
+      <span aria-hidden="true">✦</span>
+      <a href="pages/chapter-4.html">Kupon Buat Ayang</a>
     </nav>
+    <a class="scroll-hint" href="#together" aria-label="Gulir ke waktu kita bersama">
+      <span lang="en">Scroll</span><span class="scroll-line"></span>
+    </a>
   </section>
 
-  <section class="section" aria-labelledby="cd-progress-label">
-    <p class="section-label">Sejak 23 Maret 2025</p>
-    <h2 class="section-title" id="cd-progress-label">Waktu kita bersama</h2>
-    <div class="countdown-grid" role="timer" aria-label="Waktu sejak 23 Maret 2025">
-      <div class="cd-cell"><span class="cd-num" id="cd-days">–</span><span class="cd-label">Hari</span></div>
-      <div class="cd-cell"><span class="cd-num" id="cd-hours">–</span><span class="cd-label">Jam</span></div>
-      <div class="cd-cell"><span class="cd-num" id="cd-mins">–</span><span class="cd-label">Menit</span></div>
-      <div class="cd-cell"><span class="cd-num" id="cd-secs">–</span><span class="cd-label">Detik</span></div>
+  <section id="together" class="section reveal" aria-labelledby="timer-title">
+    <p class="section-label" lang="en">Time Spent Together</p>
+    <h2 class="section-title" id="timer-title" lang="en">All this time <em>we've shared</em> 🤍</h2>
+    <div class="countdown-grid" role="timer" aria-label="Waktu sejak 23 Maret 2025" lang="en">
+      <div class="cd-cell"><span class="cd-num" id="cd-days">–</span><span class="cd-label">Days</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cd-hours">–</span><span class="cd-label">Hours</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cd-mins">–</span><span class="cd-label">Minutes</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cd-secs">–</span><span class="cd-label">Sec</span></div>
     </div>
+    <p class="cd-status" lang="en">Since March 23, 2025 <span aria-hidden="true">✦</span> and still running</p>
     <div class="cd-bar-wrap" aria-hidden="true"><div class="cd-bar" id="cd-bar"></div></div>
-    <p class="cd-status" id="cd-next"></p>
-    <button class="unlock-btn" id="unlockBtn" type="button" aria-expanded="false" aria-controls="messageBox">Baca pesan Rian</button>
+    <div class="cd-meta"><span id="cd-progress-label"></span><span id="cd-next"></span></div>
+    <button class="unlock-btn" id="unlockBtn" type="button" aria-expanded="false" aria-controls="messageBox">
+      <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.2">
+        <rect x="1" y="1" width="22" height="16" rx="1"/><path d="m1 2 11 8L23 2M1 17l8-9m14 9-8-9"/>
+      </svg>
+      <span id="messageLabel">Baca pesan Rian</span>
+    </button>
     <div class="message-box" id="messageBox" hidden>
       <p class="message-text">Selamat datang yaa ayang di website kecil-kecilan ini semoga suka yaa ayang hihi<br/><br/>disini tempat kita untuk menyimpan semua kenangan-kenangan lucu dan ada fitur yang akan berguna buat ayang hehe<br/></p>
       <div class="message-sig">— matjirou ur boyfriend 👻</div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="coming-title">
-    <h2 class="section-title" id="coming-title">Masih Rian siapin, <em>ayang</em></h2>
-    <ul class="locked-list">
-      <li class="chapter-card locked" data-locked="true">
-        <span class="ch-num">01</span>
+  <section class="section reveal" id="chapters" aria-labelledby="chapter-title">
+    <p class="section-label" lang="en">Together</p>
+    <h2 class="section-title" id="chapter-title" tabindex="-1" lang="en">You can open any of them you want, <em>babygirl</em></h2>
+    <div class="chapters-grid">
+      <article class="chapter-card locked">
+        <p class="ch-mood" lang="en">Feelings</p><span class="ch-num" aria-hidden="true">01</span>
         <h3 class="ch-title">Ungkapkan Perasaan</h3>
         <p class="ch-desc">Tempat ayang atau Rian untuk mencurahkan perasaan, hehe.</p>
-        <span class="locked-badge">🔒 Terkunci</span>
-      </li>
-      <li class="chapter-card locked" data-locked="true">
-        <span class="ch-num">03</span>
+        <span class="ch-open locked-badge">Terkunci</span>
+      </article>
+      <a href="pages/chapter-2.html" class="chapter-card">
+        <p class="ch-mood" lang="en">Gallery</p><span class="ch-num" aria-hidden="true">02</span>
+        <h3 class="ch-title">Galeri Kita</h3>
+        <p class="ch-desc">Lihat lagi foto-foto gemas kita atau simpan yang baru, hihi.</p>
+        <span class="ch-open">✦ Open</span>
+      </a>
+      <article class="chapter-card locked">
+        <p class="ch-mood" lang="en">Soft Talk</p><span class="ch-num" aria-hidden="true">03</span>
         <h3 class="ch-title">Alasan</h3>
         <p class="ch-desc">Semua alasan kenapa Rian bisa sayang banget sama ayang.</p>
-        <span class="locked-badge">🔒 Terkunci</span>
-      </li>
-      <li class="chapter-card locked" data-locked="true">
-        <span class="ch-num">05</span>
+        <span class="ch-open locked-badge">Terkunci</span>
+      </article>
+      <a href="pages/chapter-4.html" class="chapter-card">
+        <p class="ch-mood" lang="en">Coupon</p><span class="ch-num" aria-hidden="true">04</span>
+        <h3 class="ch-title">Kupon Buat Ayang</h3>
+        <p class="ch-desc">Pilih yang ayang mau. Tiap kupon bisa dipakai lagi setelah 30 hari.</p>
+        <span class="ch-open">✦ Open</span>
+      </a>
+      <article class="chapter-card locked">
+        <p class="ch-mood" lang="en">Video</p><span class="ch-num" aria-hidden="true">05</span>
         <h3 class="ch-title">Video Kebersamaan</h3>
         <p class="ch-desc">Ayang atau Rian bisa simpan video kita di sini buat kenang-kenangan lucuk.</p>
-        <span class="locked-badge">🔒 Terkunci</span>
-      </li>
-      <li class="chapter-card locked" data-locked="true">
-        <span class="ch-num">06</span>
+        <span class="ch-open locked-badge">Terkunci</span>
+      </article>
+      <article class="chapter-card locked">
+        <p class="ch-mood" lang="en">Letter</p><span class="ch-num" aria-hidden="true">06</span>
         <h3 class="ch-title">Surat Buat Ayang Hihihihi</h3>
         <p class="ch-desc">Yahahaha hayuk, kalau kepo buka aja yaa ayang :p</p>
-        <span class="locked-badge">🔒 Terkunci</span>
-      </li>
-    </ul>
+        <span class="ch-open locked-badge">Terkunci</span>
+      </article>
+    </div>
+    <a class="back-top" href="#top" aria-label="Kembali ke awal album">
+      <span aria-hidden="true">↑</span> Kembali ke atas
+    </a>
   </section>
 </main>
 
@@ -229,7 +130,7 @@ a.chapter-card:is(:hover,:active,:focus-visible) { background:var(--surface); z-
   <span class="eq paused" id="eq" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
 </button>
 
-<script src="shared.js"></script>
-<script src="home.js"></script>
+<script src="shared.js?v=rose1"></script>
+<script src="home.js?v=rose1"></script>
 </body>
 </html>

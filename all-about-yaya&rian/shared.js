@@ -18,12 +18,12 @@
   const petals = byId('petals');
   const cursor = byId('cursor'), ring = byId('cursorRing');
   [canvas, petals, cursor, ring].forEach(el => el.setAttribute('aria-hidden', 'true'));
-  // Keep the stars still while reading. Only the opening screen has falling petals.
+  // A still sky under the text, with light and petals around the title.
   function drawStars() {
     if (!ctx) return;
     canvas.width = innerWidth;
     canvas.height = innerHeight;
-    const count = Math.min(210, Math.ceil(innerWidth * innerHeight / 4200));
+    const count = Math.min(325, Math.ceil(innerWidth * innerHeight / 3000));
     for (let i = 0; i < count; i++) {
       ctx.beginPath();
       ctx.arc(Math.random()*innerWidth, Math.random()*innerHeight, .2 + Math.random(), 0, 2*Math.PI);
@@ -34,25 +34,34 @@
   drawStars();
   window.addEventListener('resize', drawStars);
   const intro = byId('playPrompt');
+  const hero = document.querySelector('.hero');
   function openingEffects() {
     petals.replaceChildren();
-    if (motion.matches || !intro?.open) return;
-    for (let i=0; i<9; i++) {
-      const petal = document.createElement('i');
-      petal.className = 'petal';
-      const size = 4 + Math.random()*5;
-      Object.assign(petal.style, {
-        left: Math.random()*100+'%', width: size+'px', height: size*1.4+'px',
-        background: 'rgba(193,109,118,.42)', animationDuration: 9+Math.random()*7+'s',
-        animationDelay: -Math.random()*10+'s'
+    if (motion.matches || !hero) return;
+    // Keep the center clear for the names and controls.
+    for (let i = 0; i < 20; i++) {
+      const leaf = i % 2 === 0;
+      const item = document.createElement('i');
+      item.className = leaf ? 'rose-petal' : 'twinkle';
+      const left = 3 + Math.random() * 22;
+      const phase = Math.random();
+      const size = leaf ? 5 + phase * 7 : 4 + phase * 9;
+      Object.assign(item.style, {
+        left: (i%4 < 2 ? left : 100-left) + '%',
+        top: leaf ? '-1rem' : (8 + Math.random()*84) + '%',
+        width: size+'px', height: size*(leaf ? 1.38 : 1)+'px',
+        animationDuration: (leaf ? 12+phase*8 : 3+phase*5)+'s',
+        animationDelay: -Math.random()*18+'s'
       });
-      petals.append(petal);
+      petals.append(item);
     }
   }
-  if (intro) {
-    new MutationObserver(openingEffects).observe(intro, { attributes:true, attributeFilter:['open'] });
-    openingEffects();
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      petals.hidden = !entry.isIntersecting && !intro?.open;
+    }).observe(hero);
   }
+  openingEffects();
   motion.addEventListener('change', openingEffects);
   document.addEventListener('pointermove', e => {
     if (!fine.matches || motion.matches || e.pointerType !== 'mouse') return;
@@ -84,6 +93,7 @@
           }
         });
       }) : null;
+  if (reveal && hero) document.documentElement.classList.add('motion-ready');
   document.querySelectorAll('.reveal').forEach(el => {
     if (reveal) reveal.observe(el);
     else el.classList.add('revealed');

@@ -102,7 +102,7 @@
     photos = records.filter(p => isArchived(p) === archived);
     archiveView.hidden = !archived && !records.some(isArchived);
     archiveView.textContent = archived ? 'Kembali ke galeri' : Album.isPrivate() ? 'Arsip' : 'Foto tersembunyi';
-    byId('exhibitTitle').textContent = !archived ? 'Foto-foto kita' : Album.isPrivate() ? 'Arsip kita' : 'Disembunyikan di sini';
+    byId('exhibitTitle').textContent = !archived ? 'Foto-foto gemas kita' : Album.isPrivate() ? 'Arsip kita' : 'Disembunyikan di sini';
     byId('addBtn').hidden = archived;
     document.querySelector('.upload-section').hidden = archived;
     const failed = photos.some(photo => !photo.url);

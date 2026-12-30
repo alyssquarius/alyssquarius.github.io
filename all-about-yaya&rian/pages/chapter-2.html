@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Chapter 02 — Gallery</title>
+<title>Galeri Kita · Yaya &amp; Rian</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -35,19 +35,27 @@ button,input{font:inherit}
 button{cursor:pointer}
 button:disabled{cursor:default;opacity:.65}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
-.ch-page{position:relative;z-index:1;max-width:820px;margin:auto;padding:clamp(2rem,6vw,5rem) clamp(1.25rem,5vw,2rem) 6rem}
-.ch-back{display:inline-flex;align-items:center;min-height:44px;gap:.5rem;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:clamp(1.5rem,5vw,3.5rem);transition:color .2s}
+body[data-page=gallery]{--album-top:clamp(2rem,8svh,4.25rem)}
+main.ch-page{position:relative;z-index:1;max-width:820px;margin:auto;padding:var(--album-top) clamp(1.25rem,7vw,2rem) 6rem}
+.ch-page .album-exit{top:var(--album-top)}
+@media(max-width:1080px){
+  main.ch-page:not([hidden])~#musicBtn{top:var(--album-top)}
+}
+.ch-page .ch-back{display:inline-flex;align-items:center;gap:.5rem;font-size:.73rem;letter-spacing:.27em;text-transform:uppercase;color:#bbaebe;text-decoration:none;margin-bottom:clamp(1.5rem,6svh,3.25rem);transition:color .2s}
 .ch-back:hover{color:var(--gold)}
 .ch-back::before{content:'←'}
-.ch-label,.section-label{font-size:.72rem;letter-spacing:.27em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem}
-.ch-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.75rem,7vw,4.5rem);font-weight:300;line-height:1;margin-bottom:1rem;color:var(--cream)}
+.ch-label,.section-label,.exhibit-label{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem}
+.ch-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,7vw,4.5rem);font-weight:300;line-height:1;margin-bottom:1rem;color:var(--cream)}
 .ch-title em{color:var(--gold-light)}
-.ch-intro,.empty-state{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:#c2b3c5;line-height:1.65}
-.ch-intro{margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid rgba(201,169,110,.2)}
-.exhibit{margin-bottom:3rem}
+.ch-intro,.empty-state{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.06rem,2.5vw,1.18rem);color:#cbbccc;line-height:1.75}
+.album-divider{display:flex;align-items:center;gap:1rem;color:#df9b9e;font:1.4rem/1 Georgia,serif;margin:1.45rem 0 clamp(1.6rem,4svh,2.35rem)}
+.album-divider::before,.album-divider::after{content:'';height:1px;flex:1;background:rgba(201,169,110,.23)}
+.exhibit{margin-bottom:4rem}
 .exhibit-header,.preview-header,.preview-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
-.exhibit-header{margin-bottom:1.75rem}
-.exhibit-title,.preview-header h2{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:400;color:var(--cream)}
+.exhibit-header{align-items:flex-end;margin-bottom:2.5rem}
+.exhibit-label{margin-bottom:.5rem;font-size:.68rem}
+.exhibit-header:has(#addBtn[hidden]) .exhibit-label{display:none}
+.exhibit-title,.preview-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.42rem,5.8vw,1.65rem);font-weight:300;color:var(--cream)}
 .exhibit-actions,.lightbox-nav,.upload-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
 .secondary,.primary,.close-btn{background:transparent;border:1px solid rgba(201,169,110,.36);min-height:44px;min-width:44px;padding:.6rem 1rem;font-size:.88rem;letter-spacing:.05em;color:var(--gold-light);transition:background .2s}
 .primary{background:var(--gold-light);color:var(--deep);border-color:transparent;font-weight:400}
@@ -56,25 +64,28 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .close-btn{border:0;font-size:1.6rem;line-height:1;padding:0}
 .empty-state{padding:2.5rem 1rem;text-align:center;border:1px dashed rgba(201,169,110,.22)}
 #galleryRetry{display:block;margin:1rem auto}
-#photos-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2rem;justify-items:center}
-.photo-item{display:flex;justify-content:center;align-items:start;width:100%;min-width:0;animation:fadeUp .5s ease}
-.polaroid{background:#F5EDD9;padding:12px 12px 36px;box-shadow:0 4px 6px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.3),inset 0 0 0 1px rgba(0,0,0,.05);border:0;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;position:relative;width:100%;max-width:260px;min-width:0}
+#photos-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:2rem;justify-items:center}
+.photo-item{display:flex;justify-content:center;align-items:start;width:100%;min-width:0;animation:fadeUp .5s ease backwards}
+.photo-item:nth-child(2){animation-delay:.06s}
+.photo-item:nth-child(3){animation-delay:.12s}
+.photo-item:nth-child(n+4){animation-delay:.18s}
+.polaroid{background:var(--cream);padding:12px 12px 48px;box-shadow:0 5px 8px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.3),inset 0 0 0 1px rgba(0,0,0,.05);border:0;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;position:relative;width:100%;max-width:260px;min-width:0}
 .photo-item:nth-child(odd) .polaroid{transform:rotate(-1.5deg)}
 .photo-item:nth-child(even) .polaroid{transform:rotate(1.8deg)}
 .photo-item:nth-child(3n) .polaroid{transform:rotate(-.8deg)}
 .photo-item:nth-child(4n) .polaroid{transform:rotate(2.5deg)}
 .photo-item .polaroid:is(:hover,:focus-visible){transform:rotate(0deg) scale(1.04) translateY(-5px);box-shadow:0 16px 32px rgba(0,0,0,.5),0 4px 8px rgba(0,0,0,.3);z-index:10}
-.polaroid::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:radial-gradient(circle at 35% 35%,#E8D5A3,#C9A96E);border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.4);z-index:2}
+.polaroid::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:radial-gradient(circle at 34% 28%,#fff8da,#e1c58b 40%,#af8344 84%);border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.4);z-index:2}
 .polaroid span{display:block;overflow-wrap:anywhere}
 .polaroid .polaroid-frame{display:grid;place-items:center;position:relative;overflow:hidden;color:var(--cream);font-size:.83rem;background:var(--mid);aspect-ratio:1;border:1px solid rgba(0,0,0,.1)}
 .polaroid-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease;filter:sepia(10%) contrast(105%) brightness(98%)}
 .polaroid:hover .polaroid-frame img{transform:scale(1.05)}
 .photo-num{font-size:.69rem;letter-spacing:.15em;color:rgba(14,11,18,.68);text-transform:uppercase;margin:.75rem 0 .25rem;font-weight:400}
-.photo-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:#2A1F0E;line-height:1.3;margin-bottom:.2rem}
+.photo-title{font-family:'Cormorant Garamond',serif;font-size:1.13rem;font-weight:400;color:#2A1F0E;line-height:1.3;margin-bottom:.2rem}
 .photo-caption-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:rgba(14,11,18,.75);line-height:1.4;white-space:pre-line}
 
 /* Tambah foto */
-.upload-section{border-top:1px solid rgba(201,169,110,.2);padding-top:2rem}
+.upload-section{border-top:1px solid rgba(201,169,110,.2);padding-top:2.5rem}
 .upload-actions{margin-bottom:1rem}
 .upload-trigger-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;min-height:104px;padding:1rem .5rem;background:var(--mid);border:1px dashed rgba(201,169,110,.28);color:var(--cream);font-size:.83rem;letter-spacing:.04em;text-align:center;transition:all .25s}
 .upload-trigger-btn:hover,.upload-trigger-btn:active{border-color:var(--gold);color:var(--gold-light);background:rgba(201,169,110,.04)}
@@ -104,21 +115,31 @@ dialog::backdrop{background:rgba(10,8,16,.94)}
 #previewCount{color:var(--cream);font-size:.94rem}
 .issue{color:#f2b3bc;overflow-wrap:anywhere}
 .lightbox{width:min(1080px,calc(100% - 1rem));border:0;background:transparent;padding:.5rem;text-align:center}
-.lightbox-close{display:block;margin-left:auto;background:var(--surface)}
+.lightbox-close{display:block;margin-left:auto;color:var(--cream)}
 .lightbox-img{display:block;max-width:100%;max-height:62vh;max-height:62dvh;margin:.6rem auto 0;object-fit:contain}
 .lightbox-caption{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;text-align:center;max-width:540px;overflow-wrap:anywhere;margin:1rem auto;white-space:pre-line}
-.lightbox-nav{justify-content:center;margin-block:.5rem}
+.lightbox-nav{justify-content:center;gap:.75rem;margin-block:.5rem}
+.lightbox-nav .secondary{font-size:.82rem;letter-spacing:.09em;background:rgba(201,169,110,.07)}
 .lb-counter{font-size:.85rem;color:var(--cream);letter-spacing:.08em;min-width:56px}
-#archiveBtn{color:#f2b3bc;border-color:#804a55}
+#archiveBtn{color:#f2b3bc;border-color:#985765;background:rgba(181,99,106,.08)}
+#archiveBtn:hover:not(:disabled){background:rgba(181,99,106,.2)}
 @media(max-width:600px){
-  #photos-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 1rem}
-  .polaroid{max-width:100%;padding:8px 8px 22px}
+  #photos-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 1.25rem}
+  .polaroid{max-width:100%;padding:clamp(8px,2.8vw,12px) clamp(8px,2.8vw,12px) clamp(1.65rem,9vw,3rem)}
+  .exhibit-actions .secondary,.lightbox-nav .secondary{padding-inline:.75rem}
+  .lightbox-nav{gap:.55rem}
   .preview-item{flex-direction:column}
   .preview-fields{width:100%}
   .preview-thumb{width:100%;height:140px}
   .preview-header,.preview-footer{padding:.65rem .9rem}
   .preview-footer button{padding-inline:.75rem}
 }
+@media(max-width:359px){
+  main.ch-page{padding-inline:1rem}
+  .exhibit-header{margin-bottom:1.75rem}
+  .lightbox-nav .secondary{padding-inline:.55rem;letter-spacing:.03em}
+}
+@media(max-width:299px){#photos-list{grid-template-columns:1fr}}
 @media(max-height:480px){.preview-header,.preview-footer{position:static}}
 @media(hover:none){.drop-zone{display:none}}
 @media(prefers-reduced-motion:reduce){.photo-item{animation:none}.polaroid,.polaroid-frame img{transition:none}}
@@ -137,13 +158,17 @@ dialog::backdrop{background:rgba(10,8,16,.94)}
 
 <main class="ch-page" hidden>
   <a href="../index.html#chapters" class="ch-back">Kembali</a>
-  <div class="ch-label">Chapter 02 — Gallery</div>
+  <div class="ch-label" lang="en">Chapter 02 — Gallery</div>
   <h1 class="ch-title">Galeri<br><em>Kita</em></h1>
   <p class="ch-intro">Di sini kita simpan foto-foto gemas kita, hihi.<br>Ayang juga bisa tambah foto, lho.</p>
+  <div class="album-divider" aria-hidden="true">♡</div>
 
   <section class="exhibit" aria-labelledby="exhibitTitle">
     <div class="exhibit-header">
-      <h2 class="exhibit-title" id="exhibitTitle" tabindex="-1">Foto-foto kita</h2>
+      <div>
+        <p class="exhibit-label" lang="en">All Pictures</p>
+        <h2 class="exhibit-title" id="exhibitTitle" tabindex="-1">Foto-foto gemas kita</h2>
+      </div>
       <div class="exhibit-actions">
         <button class="secondary" id="archiveView" hidden>Arsip</button>
         <button class="secondary" id="addBtn" disabled>Tambah foto</button>
@@ -204,9 +229,9 @@ dialog::backdrop{background:rgba(10,8,16,.94)}
   </div>
 </button>
 
-<script src="../shared.js"></script>
+<script src="../shared.js?v=rose1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../access.js"></script>
-<script src="gallery.js"></script>
+<script src="gallery.js?v=rose1"></script>
 </body>
 </html>
