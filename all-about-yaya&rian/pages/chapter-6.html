@@ -2,83 +2,68 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Chapter 06 — Surat Terakhir</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
-<style>*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-:root{--gold:#C9A96E;--gold-light:#E8D5A3;--rose:#B5636A;--rose-dark:#7A3B40;--deep:#0E0B12;--mid:#1A1425;--surface:#231B30;--card:#2A2040;--cream:#F5EDD9;--text:#EDE4D3;--muted:#9B8FA0;}
-html{scroll-behavior:smooth;}
-body{background:var(--deep);color:var(--text);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
-.cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
-.cursor-ring{position:fixed;width:30px;height:30px;border:1px solid rgba(201,169,110,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease-out;}
-#starCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
-.sparkle{position:fixed;pointer-events:none;z-index:9997;font-size:16px;animation:sparklePop .6s ease forwards;}
-@keyframes sparklePop{0%{opacity:1;transform:scale(0) rotate(-20deg);}50%{opacity:1;transform:scale(1.2) rotate(10deg);}100%{opacity:0;transform:scale(.8) rotate(20deg) translateY(-30px);}}
-.toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface);border:1px solid rgba(201,169,110,0.25);color:var(--cream);padding:.75rem 1.5rem;font-size:.75rem;letter-spacing:.1em;opacity:0;transition:all .3s;pointer-events:none;z-index:200;white-space:nowrap;}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-.petals-container{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
-.petal{position:absolute;top:-40px;border-radius:60% 40% 60% 40%;animation:petalFall linear infinite;opacity:0;}
-@keyframes petalFall{0%{transform:translateY(0) rotate(0deg);opacity:0;}5%{opacity:1;}90%{opacity:.5;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
-.music-btn{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--surface);border:1px solid rgba(201,169,110,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:none;z-index:100;transition:all .2s;}
-.music-btn:hover{background:rgba(201,169,110,0.15);border-color:var(--gold);}
-.eq{display:flex;gap:2px;align-items:flex-end;height:16px;}
-.eq-bar{width:3px;background:var(--gold);border-radius:1px;animation:eqAnim 1s ease-in-out infinite;}
-.eq-bar:nth-child(1){animation-delay:0s;}.eq-bar:nth-child(2){animation-delay:.2s;}.eq-bar:nth-child(3){animation-delay:.4s;}
-@keyframes eqAnim{0%,100%{height:4px;}50%{height:14px;}}
-.eq.paused .eq-bar{animation-play-state:paused;height:8px;}
-.ch-page{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:6rem 2rem 4rem;}
-.ch-back{display:inline-flex;align-items:center;gap:.5rem;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:3rem;transition:color .2s;cursor:none;}
-.ch-back:hover{color:var(--gold);}
-.ch-back::before{content:'←';}
-.ch-next-page{display:block;margin:3rem auto 0;padding:1rem 3rem;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;cursor:none;position:relative;overflow:hidden;transition:color .3s;text-decoration:none;text-align:center;width:fit-content;}
-.ch-next-page::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .4s cubic-bezier(.77,0,.18,1);z-index:0;}
-.ch-next-page:hover::before{transform:translateX(0);}
-.ch-next-page:hover{color:var(--deep);}
-.ch-next-page span{position:relative;z-index:1;}
-.ch-page-label{font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
-.ch-page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3rem);font-weight:300;color:var(--cream);margin-bottom:2.5rem;}
-.ch-page button{min-height:44px;font:inherit;border:1px solid var(--gold);padding:.7rem 1rem;background:none;color:var(--gold-light)}
-.ch-page button:hover{background:var(--gold);color:var(--deep)}
-.ch-page :is(input,textarea):focus-visible{outline:2px solid var(--gold-light)!important}
-</style>
-<link rel="stylesheet" href="../shared.css">
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#0E0B12"/>
+<title>Surat buat Yaya · Yaya &amp; Rian</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Jost:wght@200;300;400&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="stories.css?v=album6"/>
+<link rel="stylesheet" href="../shared.css?v=album6"/>
 </head>
 <body data-page="letter">
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
-<canvas id="starCanvas"></canvas>
+<canvas id="starCanvas" aria-hidden="true"></canvas>
 <div class="petals-container" id="petals"></div>
 <div class="toast" id="toast"></div>
 
-<main class="ch-page" data-private hidden>
+<main class="ch-page" data-local hidden>
   <a href="../index.html#chapters" class="ch-back">Kembali</a>
-  <div class="ch-page-label">Chapter 06 — Intimate</div>
-  <h2 class="ch-page-title">Surat Terakhir</h2>
-  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem;">
-    <button class="spdbtn" id="spd-slow" data-speed="55" style="background:transparent;border:1px solid var(--gold);color:var(--gold);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:.4rem .9rem;cursor:none;font-family:'Jost',sans-serif;transition:all .2s;">Pelan</button>
-    <button class="spdbtn" id="spd-normal" data-speed="28" style="background:transparent;border:1px solid rgba(201,169,110,0.25);color:var(--muted);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:.4rem .9rem;cursor:none;font-family:'Jost',sans-serif;transition:all .2s;">Normal</button>
-    <button class="spdbtn" id="spd-fast" data-speed="8" style="background:transparent;border:1px solid rgba(201,169,110,0.25);color:var(--muted);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:.4rem .9rem;cursor:none;font-family:'Jost',sans-serif;transition:all .2s;">Cepat</button>
-  </div>
-  <p style="text-align:center;font-size:.65rem;color:var(--muted);letter-spacing:.1em;margin-bottom:1.5rem;" id="spd-label">Kecepatan: Pelan</p>
-  <div style="background:var(--surface);border:1px solid rgba(201,169,110,0.15);padding:3.5rem 3rem;position:relative;overflow:hidden;">
-    <div style="font-family:'Cormorant Garamond',serif;font-size:10rem;color:rgba(201,169,110,0.04);position:absolute;top:-1rem;left:1rem;line-height:1;pointer-events:none;">"</div>
-    <div style="font-family:'Cormorant Garamond',serif;font-size:10rem;color:rgba(201,169,110,0.04);position:absolute;bottom:-3rem;right:1rem;line-height:1;pointer-events:none;">"</div>
-    <div id="letter-text" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,2.5vw,1.3rem);font-style:italic;color:var(--cream);line-height:1.9;text-align:center;position:relative;z-index:1;min-height:3em;"><span id="lcursor" style="display:inline-block;width:2px;height:1.1em;background:var(--gold);vertical-align:middle;animation:blink .8s step-end infinite;margin-left:2px;"></span></div>
-    <div id="letter-sig" style="text-align:center;margin-top:2.5rem;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity 1s;"></div>
-  </div>
-  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-top:1.5rem;">
-    <button id="replay" style="background:transparent;border:1px solid rgba(201,169,110,0.2);color:var(--muted);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:.5rem 1.25rem;cursor:none;font-family:'Jost',sans-serif;transition:all .2s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(201,169,110,0.2)';this.style.color='var(--muted)'">↺ Ulangi</button>
-    <button id="showAll" style="background:transparent;border:1px solid rgba(201,169,110,0.2);color:var(--muted);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:.5rem 1.25rem;cursor:none;font-family:'Jost',sans-serif;transition:all .2s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(201,169,110,0.2)';this.style.color='var(--muted)'">Tampilkan Semua →</button>
-  </div>
-  <div style="text-align:center;margin-top:3rem;"><p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--muted);">— Selesai. Terima kasih sudah membaca semuanya —</p>
-  <a href="../index.html#chapters" style="display:inline-block;margin-top:1.5rem;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'">← Kembali ke Awal</a></div>
-</main>
-<style>@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}</style>
+  <p class="ch-page-label" lang="en">Chapter 06 · Love Letter</p>
+  <h1 class="ch-page-title">Surat buat <em>ayang</em></h1>
+  <p id="story-status" class="story-note" role="status">Sebentar ya, ayang…</p>
+  <button type="button" id="envelope" aria-expanded="false" aria-controls="letter" hidden>
+    <span class="envelope-body" aria-hidden="true">
+      <span class="envelope-lining"></span>
+      <span class="envelope-fold"></span>
+      <span class="envelope-flap"></span>
+      <span class="seal">
+        <svg viewBox="0 0 40 36" width="34" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 31C15 26 4 18 4 11Q4 4 11 4Q17 4 20 12Q23 4 29 4Q36 4 36 11C36 18 25 26 20 31Z"/>
+          <path d="M9 12Q9 8 12 8"/>
+        </svg>
+      </span>
+      <span class="to-yaya">Untuk Yaya</span>
+    </span>
+    <span class="open-label">Buka surat Rian</span>
+  </button>
 
-<button class="music-btn" id="musicBtn"><div class="eq paused" id="eq"><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div></div></button>
-<script src="../shared.js"></script>
+  <section id="letter" aria-label="Surat Rian" hidden>
+    <div class="letter-tools">
+      <div role="group" aria-label="Kecepatan tulisan" id="writing-speed">
+        <button type="button" class="story-button" data-speed="55" aria-pressed="false">Pelan</button>
+        <button type="button" class="story-button" data-speed="28" aria-pressed="true">Normal</button>
+        <button type="button" class="story-button" data-speed="8" aria-pressed="false">Cepat</button>
+      </div>
+      <button type="button" class="story-button next" id="showAll">Baca semua</button>
+    </div>
+    <article class="paper" id="paper" aria-label="Isi surat" tabindex="-1">
+      <p class="letter-accessible" id="full-text"></p>
+      <p id="letter-text" aria-hidden="true"></p>
+      <p id="letter-sig"></p>
+    </article>
+    <div class="letter-actions">
+      <button type="button" class="story-button" id="replay">Ulangi tulisan</button>
+      <button type="button" class="story-button" id="close-letter">Tutup surat</button>
+    </div>
+  </section>
+</main>
+
+<button type="button" class="music-btn" id="musicBtn" aria-label="Putar musik">
+  <span class="eq paused" id="eq" aria-hidden="true"><i class="eq-bar"></i><i class="eq-bar"></i><i class="eq-bar"></i></span>
+</button>
+<script src="../shared.js?v=album6"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../access.js"></script>
-<script src="letter.js"></script>
+<script src="../access.js?v=album6"></script>
+<script src="letter.js?v=album6"></script>
 </body>
 </html>

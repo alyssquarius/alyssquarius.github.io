@@ -2,46 +2,133 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Chapter 01 — Time Capsule</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
-<style>*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-:root{--gold:#C9A96E;--gold-light:#E8D5A3;--rose:#B5636A;--rose-dark:#7A3B40;--deep:#0E0B12;--mid:#1A1425;--surface:#231B30;--card:#2A2040;--cream:#F5EDD9;--text:#EDE4D3;--muted:#9B8FA0;}
-html{scroll-behavior:smooth;}
-body{background:var(--deep);color:var(--text);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
-.cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
-.cursor-ring{position:fixed;width:30px;height:30px;border:1px solid rgba(201,169,110,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease-out;}
-#starCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
-.sparkle{position:fixed;pointer-events:none;z-index:9997;font-size:16px;animation:sparklePop .6s ease forwards;}
-@keyframes sparklePop{0%{opacity:1;transform:scale(0) rotate(-20deg);}50%{opacity:1;transform:scale(1.2) rotate(10deg);}100%{opacity:0;transform:scale(.8) rotate(20deg) translateY(-30px);}}
-.toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface);border:1px solid rgba(201,169,110,0.25);color:var(--cream);padding:.75rem 1.5rem;font-size:.75rem;letter-spacing:.1em;opacity:0;transition:all .3s;pointer-events:none;z-index:200;white-space:nowrap;}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-.petals-container{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
-.petal{position:absolute;top:-40px;border-radius:60% 40% 60% 40%;animation:petalFall linear infinite;opacity:0;}
-@keyframes petalFall{0%{transform:translateY(0) rotate(0deg);opacity:0;}5%{opacity:1;}90%{opacity:.5;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
-.music-btn{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--surface);border:1px solid rgba(201,169,110,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:none;z-index:100;transition:all .2s;}
-.music-btn:hover{background:rgba(201,169,110,0.15);border-color:var(--gold);}
-.eq{display:flex;gap:2px;align-items:flex-end;height:16px;}
-.eq-bar{width:3px;background:var(--gold);border-radius:1px;animation:eqAnim 1s ease-in-out infinite;}
-.eq-bar:nth-child(1){animation-delay:0s;}.eq-bar:nth-child(2){animation-delay:.2s;}.eq-bar:nth-child(3){animation-delay:.4s;}
-@keyframes eqAnim{0%,100%{height:4px;}50%{height:14px;}}
-.eq.paused .eq-bar{animation-play-state:paused;height:8px;}
-.ch-page{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:6rem 2rem 4rem;}
-.ch-back{display:inline-flex;align-items:center;gap:.5rem;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:3rem;transition:color .2s;cursor:none;}
-.ch-back:hover{color:var(--gold);}
-.ch-back::before{content:'←';}
-.ch-next-page{display:block;margin:3rem auto 0;padding:1rem 3rem;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;cursor:none;position:relative;overflow:hidden;transition:color .3s;text-decoration:none;text-align:center;width:fit-content;}
-.ch-next-page::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .4s cubic-bezier(.77,0,.18,1);z-index:0;}
-.ch-next-page:hover::before{transform:translateX(0);}
-.ch-next-page:hover{color:var(--deep);}
-.ch-next-page span{position:relative;z-index:1;}
-.ch-page-label{font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
-.ch-page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3rem);font-weight:300;color:var(--cream);margin-bottom:2.5rem;}
-.ch-page button{min-height:44px;font:inherit;border:1px solid var(--gold);padding:.7rem 1rem;background:none;color:var(--gold-light)}
-.ch-page button:hover{background:var(--gold);color:var(--deep)}
-.ch-page :is(input,textarea):focus-visible{outline:2px solid var(--gold-light)!important}
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#0E0B12"/>
+<title>Ungkapkan Perasaan · Yaya &amp; Rian</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Jost:wght@200;300;400&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A96E;--gold-light:#E8D5A3;--rose:#B5636A;--rose-dark:#7A3B40;
+  --deep:#0E0B12;--mid:#1A1425;--surface:#231B30;--cream:#F5EDD9;
+  --text:#EDE4D3;--muted:#c0b1c2;--blush:#e2a1a5;--line:rgba(201,169,110,.32);
+  --serif:'Cormorant Garamond',Georgia,serif;
+}
+body{background:var(--deep);color:var(--text);font:300 1rem/1.5 'Jost',sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{border:none;background:transparent;min-height:44px}
+button:disabled{opacity:.65}
+.cursor,.cursor-ring{position:fixed;pointer-events:none;z-index:9998;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor{width:8px;height:8px;background:var(--gold)}
+.cursor-ring{width:30px;height:30px;border:1px solid var(--line)}
+#starCanvas,.petals-container{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.sparkle{position:fixed;z-index:9997;pointer-events:none;animation:sparklePop .6s ease forwards}
+@keyframes sparklePop{to{opacity:0;transform:translateY(-24px) rotate(90deg)}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--line);padding:.8rem 1rem;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+.music-btn{position:fixed;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);border-radius:50%;z-index:100}
+.music-btn:hover{border-color:var(--gold)}
+.eq{display:flex;gap:2px;align-items:flex-end;height:16px}
+.eq-bar{width:3px;height:8px;background:var(--gold);border-radius:1px;animation:eqAnim 1s ease-in-out infinite}
+.eq-bar:nth-child(2){animation-delay:.2s}
+.eq-bar:nth-child(3){animation-delay:.4s}
+@keyframes eqAnim{0%,100%{height:4px}50%{height:14px}}
+.eq.paused .eq-bar{animation:none}
+
+main.ch-page{position:relative;z-index:1;max-width:954px;margin:auto;padding-inline:clamp(1rem,5vw,2rem)}
+.ch-page .ch-back{display:inline-flex;align-items:center;gap:.5rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:clamp(1.2rem,5svh,2.8rem)}
+.ch-back:hover{color:var(--gold-light)}
+.ch-back::before{content:'←'}
+.ch-page-label{font-size:.71rem;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+.ch-page-title{font:300 clamp(2.4rem,7.8vw,4.4rem)/1.02 var(--serif);color:var(--cream);margin-bottom:1.4rem}
+.ch-page-title em,.journal h2 em{color:var(--gold-light)}
+.feelings{display:grid;gap:1.6rem;align-items:center}
+.feelings fieldset{border:0;min-width:0}
+.feelings legend{color:var(--cream);font:italic 400 clamp(1.23rem,3.3vw,1.55rem)/1.3 var(--serif);margin-bottom:1rem}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.35rem,1.7vw,.7rem)}
+.moods label{position:relative;min-width:0}
+.moods input{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%;width:100%;z-index:1}
+.moods span{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.38rem;
+  font-size:clamp(.85rem,2.3vw,1rem);letter-spacing:.02em;color:var(--cream);min-height:4.8rem;
+  background:var(--mid);border:1px solid var(--line);transition:color .2s,background .2s,border-color .2s;
+}
+.moods svg{width:26px;height:26px;color:var(--gold-light);fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.moods input:checked+span{background:#3a202d;border-color:var(--blush);color:#ffdde0}
+.moods input:checked+span svg{color:var(--blush)}
+.moods input:focus-visible+span{outline:2px solid var(--gold-light);outline-offset:3px}
+.moods input:hover+span{border-color:var(--gold-light)}
+/* A paper keepsake in the same cream as the Polaroids. The stamp reuses the cover roses. */
+.postcard{
+  padding:clamp(1.2rem,4vw,2rem);position:relative;color:#402a33;background:var(--cream);
+  box-shadow:0 5px 10px rgba(0,0,0,.26);display:flex;flex-direction:column;
+}
+.postcard::before{content:"";position:absolute;inset:6px;border:1px solid #cab794;pointer-events:none}
+.card-header,.card-footer{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.card-header p,.card-footer p{font:italic 400 clamp(1.45rem,3.8vw,1.85rem)/1.15 var(--serif);color:var(--rose-dark)}
+.stamp{position:relative;background:#402336 url('../roses.svg') no-repeat top left/150%;border:2px dotted var(--cream);width:51px;height:58px;transform:rotate(6deg)}
+.stamp svg{position:absolute;right:48%;bottom:5%;width:66px;height:24px;stroke:#91545b;opacity:.8;fill:none}
+#postcard-note{
+  margin:1rem 0 1.1rem;flex:1;font:italic 400 clamp(1.22rem,3.2vw,1.5rem)/1.36 var(--serif);overflow-wrap:anywhere;
+}
+.card-footer button{
+  font:400 .9rem 'Jost',sans-serif;color:#6d343e;text-decoration:underline;text-underline-offset:.33rem;
+  text-decoration-color:#b97879;
+}
+.card-footer button:hover{color:var(--deep);text-decoration-color:currentColor}
+.card-footer button:focus-visible{outline:2px solid var(--rose-dark)}
+.card-footer p{white-space:nowrap}
+.card-footer p span{font-family:Georgia,serif;font-size:.9em}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes turn-note{from{opacity:.28;transform:translateY(6px)}to{opacity:1;transform:none}}
+  #postcard-note span{display:block;animation:turn-note .34s ease-out}
+}
+
+.journal{margin:clamp(2.25rem,6vw,4rem) auto 0;padding:clamp(1.75rem,5vw,3rem) 0;border-top:1px solid var(--line)}
+.journal h2{font:400 clamp(1.9rem,5vw,2.5rem)/1.12 var(--serif);color:var(--cream)}
+.local-hint,.entry-state,#capsule-count,.journal small{font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+.local-hint{max-width:62ch;margin:.68rem 0 1.4rem}
+.journal form{display:grid;gap:1rem}
+.journal label{display:grid;gap:.38rem}
+.journal :is(textarea,input){
+  width:100%;min-width:0;border:1px solid var(--line);border-radius:0;background:var(--mid);
+  font:300 1rem/1.5 'Jost',sans-serif;cursor:text;color:var(--cream);padding:.8rem .9rem;
+}
+.journal textarea{resize:vertical;min-height:8rem}
+.journal textarea::placeholder{color:#baabbd;opacity:1}
+.journal button{font-size:.9rem;letter-spacing:.025em;color:var(--gold-light);padding:.7rem 1rem;border:1px solid var(--gold)}
+.journal button:is(:hover,:active):not(:disabled){color:var(--deep);background:var(--gold)}
+#saveCapsule{color:var(--deep);background:var(--gold-light);font-weight:400;min-height:50px;align-self:end}
+#saveCapsule:is(:hover,:active):not(:disabled){background:var(--gold)}
+.entry-state{margin-top:.8rem;color:var(--blush)}
+.entry-state:empty{display:none}
+.journal details{border-block:1px solid var(--line);margin-top:1.7rem}
+.journal summary{padding:1rem 0;cursor:pointer;color:var(--gold-light);min-height:44px}
+.journal summary:hover{color:var(--cream)}
+.journal #capsule-entries{overflow-wrap:anywhere;padding-bottom:.5rem}
+.journal #capsule-entries article{padding:1.25rem;background:var(--mid)}
+.journal #capsule-entries details{border-bottom:0}
+#capsule-count{display:block;margin-bottom:.75rem}
+#capsule-entries button{font-size:.85rem;margin-top:.25rem}
+@media(max-width:359px){
+  .moods{grid-template-columns:1fr 1fr}
+  .moods span{flex-direction:row;min-height:3rem}
+  .moods svg{width:22px;height:22px}
+}
+@media(min-width:620px){
+  .journal form{grid-template-columns:minmax(0,1fr) auto;gap:1.3rem}
+  .journal form label:first-child{grid-column:1/-1}
+  #saveCapsule{padding-inline:2rem}
+}
+@media(min-width:760px){
+  .feelings{grid-template-columns:1fr 1.28fr;gap:clamp(2rem,5vw,4rem)}
+  .moods{grid-template-columns:1fr 1fr}
+  .moods span{min-height:5.7rem}
+  .postcard{min-height:21.5rem;transform:rotate(1deg)}
+  .ch-page-title em{display:block}
+}
 </style>
-<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="../shared.css?v=album6"/>
 </head>
 <body data-page="capsule">
 <div class="cursor" id="cursor"></div>
@@ -50,32 +137,70 @@ body{background:var(--deep);color:var(--text);font-family:'Jost',sans-serif;font
 <div class="petals-container" id="petals"></div>
 <div class="toast" id="toast"></div>
 
-<main class="ch-page" data-private hidden>
+<main class="ch-page" data-local hidden>
   <a href="../index.html#chapters" class="ch-back">Kembali</a>
-  <div class="ch-page-label">Chapter 01 — Warm Start</div>
-  <h2 class="ch-page-title">Time Capsule</h2>
-  <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);text-align:center;margin-bottom:2rem;font-size:1rem;line-height:1.7;">Tulis momen atau perasaan yang ingin kamu simpan bersama. Pesan tersimpan di browser pada perangkat ini.</p>
-  <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem;">
-    <label for="capsule-text">Pesan</label>
-    <textarea id="capsule-text" style="background:var(--mid);border:1px solid rgba(201,169,110,0.2);color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:1.1rem;padding:1rem 1.25rem;resize:vertical;min-height:120px;outline:none;transition:border-color .2s;width:100%;" placeholder="Tulis sesuatu yang ingin kamu ingat selalu..." onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='rgba(201,169,110,0.2)'"></textarea>
-    <label for="capsule-name">Nama (opsional)</label>
-    <input id="capsule-name" style="background:var(--mid);border:1px solid rgba(201,169,110,0.15);color:var(--cream);font-family:'Jost',sans-serif;font-size:.85rem;padding:.7rem 1rem;outline:none;width:100%;transition:border-color .2s;" placeholder="Nama kamu (opsional)" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='rgba(201,169,110,0.15)'"/>
-    <button id="saveCapsule" style="padding:.9rem;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;cursor:none;position:relative;overflow:hidden;transition:color .3s;" onmouseover="this.style.background='var(--gold)';this.style.color='var(--deep)'" onmouseout="this.style.background='transparent';this.style.color='var(--gold)'">✦ Simpan ke Kapsul</button>
-  </div>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid rgba(201,169,110,0.1);">
-    <p style="font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);">Kapsul Tersimpan</p>
-    <p style="font-size:.65rem;color:var(--muted);" id="capsule-count">0 pesan</p>
-  </div>
-  <div id="capsule-entries" style="display:flex;flex-direction:column;gap:.75rem;">
-    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);text-align:center;padding:2rem;font-size:1rem;">Belum ada yang tersimpan. Jadilah yang pertama menulis ✦</p>
-  </div>
-  <a href="chapter-2.html" class="ch-next-page"><span>Lanjut ke Chapter 02 ✦</span></a>
+  <section class="feelings" aria-labelledby="feeling-title">
+    <div>
+      <p class="ch-page-label" lang="en">Chapter 01 · Feelings</p>
+      <h1 class="ch-page-title" id="feeling-title">Ungkapkan <em>Perasaan</em></h1>
+      <fieldset>
+        <legend>Hari ini ayang lagi ngerasa apa?</legend>
+        <div class="moods">
+          <label><input type="radio" name="mood" value="kangen" checked>
+            <span><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M17 3a11 11 0 1 0 8 15 10 10 0 0 1-8-15Z"/><path d="M21 4v6m-3-3h6M13 12v3m-1.5-1.5h3"/></svg>Kangen</span>
+          </label>
+          <label><input type="radio" name="mood" value="senang">
+            <span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="6.5"/><path d="M14 2v3m0 18v3M2 14h3m18 0h3M5.5 5.5l2 2m13 13 2 2m-17 0 2-2m13-13 2-2"/></svg>Senang</span>
+          </label>
+          <label><input type="radio" name="mood" value="capek">
+            <span><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 11h16v4a8 8 0 0 1-16 0Zm16 1h2a3 3 0 0 1 0 6h-2M3 24h20M8 8C5 5 10 5 8 2m5 6c-3-3 2-3 0-6m5 6c-3-3 2-3 0-6"/></svg>Capek</span>
+          </label>
+          <label><input type="radio" name="mood" value="sedih">
+            <span><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 17a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1 1 8ZM10 20l-1.5 3.5M15 20l-2 5m7-5-1.5 3.5"/></svg>Sedih</span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+    <article class="postcard" aria-label="Kartu pos dari Rian">
+      <div class="card-header">
+        <p>Yaya sayang,</p>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 66 24"><path d="M0 4q8-5 16 0t16 0t16 0t16 0M0 11q8-5 16 0t16 0t16 0t16 0M0 18q8-5 16 0t16 0t16 0t16 0"/></svg>
+        </div>
+      </div>
+      <p id="postcard-note" aria-live="polite" aria-atomic="true"></p>
+      <div class="card-footer">
+        <button type="button" id="next-note" aria-controls="postcard-note">Baca pesan lain</button>
+        <p>Rian <span aria-hidden="true">♡</span></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="journal" aria-labelledby="journal-title">
+    <h2 id="journal-title">Kapsul <em>hari ini</em></h2>
+    <p class="local-hint" id="local-hint">Catatan tersimpan di browser ini saja. Siapa pun yang memakai browser ini bisa membukanya. Catatanmu tidak dikirim ke orang lain.</p>
+    <form id="capsule-form" autocomplete="off" aria-describedby="local-hint">
+      <label for="capsule-text">Ceritamu
+        <textarea id="capsule-text" rows="4" spellcheck="false" required></textarea>
+      </label>
+      <label for="capsule-name">Nama (opsional)
+        <input id="capsule-name" spellcheck="false">
+      </label>
+      <button type="submit" id="saveCapsule">Simpan ke kapsul</button>
+    </form>
+    <p id="entry-state" class="entry-state" role="status"></p>
+    <details id="saved-capsules">
+      <summary>Catatan di browser ini</summary>
+      <p id="capsule-count"></p>
+      <div id="capsule-entries"></div>
+    </details>
+  </section>
 </main>
 
-<button class="music-btn" id="musicBtn"><div class="eq paused" id="eq"><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div></div></button>
-<script src="../shared.js"></script>
+<button class="music-btn" id="musicBtn" type="button" aria-label="Putar musik"><span class="eq paused" id="eq"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span></button>
+<script src="../shared.js?v=album6"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../access.js"></script>
-<script src="capsule.js"></script>
+<script src="../access.js?v=album6"></script>
+<script src="capsule.js?v=album6"></script>
 </body>
 </html>

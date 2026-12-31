@@ -3,9 +3,14 @@ window.Album = (() => {
   'use strict';
   const project = 'https://urznpphqbdmwgnbhrzdi.supabase.co';
   const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVyem5wcGhxYmRtd2duYmhyemRpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5NjczNTYsImV4cCI6MjA5MjU0MzM1Nn0.0kymrIh-8qrl68bDtZqjkI7Ke5mQLrH280zWfzF6UQ8';
-  const client = window.supabase?.createClient(project, anonKey, {
-    auth: {storageKey:'yr.album.auth', detectSessionInUrl:false}
-  });
+  let client;
+  try {
+    client = window.supabase?.createClient(project, anonKey, {
+      auth: {storageKey:'yr.album.auth', detectSessionInUrl:false}
+    });
+  } catch {
+    // A blocked SDK or unavailable browser storage must not hide local chapters.
+  }
   const main = document.querySelector('main');
   const gate = document.createElement('section');
   gate.className = 'album-gate';
@@ -90,43 +95,56 @@ window.Album = (() => {
     return button;
   }
 
+  async function albumAccess(local) {
+    if (!client) throw new Error('Album tidak tersambung');
+    // Public chapters need no album data. Only check for member content when signed in.
+    if (local && client.auth && !(await client.auth.getSession()).data.session) return 'local';
+    const query = client.rpc('yr_album_access');
+    if (typeof AbortSignal.timeout === 'function' && query.abortSignal) query.abortSignal(AbortSignal.timeout(12000));
+    const {data,error} = await query;
+    if (error?.code === 'PGRST202') return 'legacy';
+    if (error) throw error;
+    return data;
+  }
+
   async function ready(start) {
-    if (!client) return notice('Koneksi ke album belum tersedia.');
+    const local = main.hasAttribute('data-local');
+    let access;
     try {
-      const query = client.rpc('yr_album_access');
-      if (typeof AbortSignal.timeout === 'function' && query.abortSignal) query.abortSignal(AbortSignal.timeout(12000));
-      const {data,error} = await query;
-      // Older projects lack this RPC. Never downgrade for network or permission errors.
-      if (error?.code === 'PGRST202') {
-        if (main.hasAttribute('data-private')) {
-          return notice('Bab ini masih terkunci. Buka Galeri atau Kupon dulu ya, ayang.', false);
-        }
-      } else {
-        if (error) throw error;
-        if (data === 'login') return login();
-        if (data !== 'member') {
-          notice('Akun ini belum mendapat akses ke album.',false);
-          back.before(exitButton());
-          return;
-        }
+      access = await albumAccess(local);
+    } catch {
+      // Local chapters render new public content only. Gallery and coupons still need a server.
+      if (!local) return notice('Album belum bisa dibuka. Periksa koneksi lalu coba lagi.');
+      access = 'local';
+    }
+    try {
+      if (access === 'member') {
+        const {data:{session}} = await client.auth.getSession();
+        const memberId = session?.user.id;
+        if (!memberId) return login();
         restricted = true;
         const exit = exitButton();
         exit.className = 'album-exit';
         main.append(exit);
-        const {data:{session}} = await client.auth.getSession();
-        const memberId = session?.user.id;
-        if (!memberId) return login();
         client.auth.onAuthStateChange((event,session) => {
           if (event === 'SIGNED_OUT' || (session && session.user.id !== memberId)) location.reload();
         });
         window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+      } else if (main.hasAttribute('data-private')) {
+        // An older cached page must never load member media in legacy mode.
+        return notice('Muat ulang halaman untuk membuka bab terbaru.');
+      } else if (!local && access !== 'legacy') {
+        if (access === 'login') return login();
+        notice('Akun ini belum mendapat akses ke album.',false);
+        back.before(exitButton());
+        return;
       }
       gate.hidden = true;
       main.hidden = false;
       await start();
     } catch {
       main.hidden = true;
-      notice('Album belum bisa dibuka. Periksa koneksi lalu coba lagi.');
+      notice('Bab ini belum bisa dibuka. Coba lagi, ya.');
     }
   }
 
@@ -163,7 +181,7 @@ window.Album = (() => {
     return true;
   }
   async function story(slug) {
-    if (!restricted) throw new Error('Bab terkunci');
+    if (!restricted) throw new Error('Cerita ini khusus anggota');
     const {data,error} = await client.from('yr_stories').select('content').eq('slug',slug).single();
     if (error || !data?.content) throw new Error('Cerita belum tersedia');
     return data.content;

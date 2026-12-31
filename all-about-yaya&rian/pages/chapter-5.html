@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Chapter 05 — Video</title>
+<meta name="theme-color" content="#0E0B12"/>
+<title>Bioskop Kita · Yaya &amp; Rian</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Jost:wght@200;300;400&amp;display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -31,16 +32,6 @@ body{background:var(--deep);color:var(--text);font-family:'Jost',sans-serif;font
 .ch-back{display:inline-flex;align-items:center;gap:.5rem;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:2rem;}
 .ch-back:hover{color:var(--gold);}
 .ch-back::before{content:'←';}
-.ch-page-label,h2{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:400;}
-.ch-page-title{font:300 clamp(2rem,5vw,3rem)/1.1 'Cormorant Garamond',serif;color:var(--cream);margin-bottom:2rem;}
-.theater{background:#000510;border:1px solid var(--line);}
-.theater-title{display:flex;align-items:center;gap:.75rem;padding:.9rem 1rem;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;text-align:center;}
-.theater-title p{flex:1;}
-.dots{width:10px;height:10px;border-radius:50%;background:#FF5F57;box-shadow:16px 0 #FFBD2E,32px 0 #28CA41;margin-right:32px;}
-#theater-screen{background:black;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;position:relative;}
-#theater-screen video{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;}
-#theater-screen p{color:var(--muted);font:italic 400 1.2rem/1.35 'Cormorant Garamond',serif;padding:1rem;}
-.panel{background:var(--surface);border:1px solid var(--line);padding:clamp(1rem,3vw,1.5rem);margin-top:1rem;}
 button,input{font:inherit;min-height:44px;background:var(--mid);color:var(--gold-light);border:1px solid var(--line);padding:.6rem 1rem;}
 button:disabled{opacity:.65;}
 button:not(:disabled):hover{border-color:var(--gold);}
@@ -64,7 +55,8 @@ button:not(:disabled):hover{border-color:var(--gold);}
 .status:not(:empty){margin:.8rem 0;color:var(--muted);}
 .issue{color:#F0B9BE;}
 </style>
-<link rel="stylesheet" href="../shared.css"/>
+<link rel="stylesheet" href="../shared.css?v=album6"/>
+<link rel="stylesheet" href="film.css?v=album6"/>
 </head>
 <body data-page="videos">
 <div class="cursor" id="cursor"></div>
@@ -73,54 +65,94 @@ button:not(:disabled):hover{border-color:var(--gold);}
 <div class="petals-container" id="petals"></div>
 <div class="toast" id="toast" role="status"></div>
 
-<main class="ch-page" data-private hidden>
+<main class="ch-page" data-local hidden>
   <a href="../index.html#chapters" class="ch-back">Kembali</a>
-  <p class="ch-page-label">Chapter 05 — Video</p>
-  <h1 class="ch-page-title">Video Kebersamaan</h1>
-  <div class="theater">
-    <div class="theater-title">
-      <span class="dots" aria-hidden="true"></span>
-      <p>✦ Yaya &amp; Rian Theater ✦</p>
+  <p class="ch-page-label" lang="en">Chapter 05 · Cinema</p>
+  <h1 class="ch-page-title">Bioskop <em>Kita</em></h1>
+  <p class="invitation">Geser dikit, ayang. Rian mau duduk di sebelahmu, hihi.</p>
+
+  <section class="theater" aria-label="Bioskop Yaya dan Rian">
+    <div id="film">
+      <div id="film-scene">
+        <canvas id="lake" aria-hidden="true"></canvas>
+        <div id="film-words" aria-live="polite" aria-atomic="true">
+          <h2 id="film-title">Yaya &amp; Rian</h2>
+          <p id="film-date">23 Maret 2025</p>
+        </div>
+      </div>
+      <div class="film-controls">
+        <button type="button" id="film-toggle" aria-controls="film-scene">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path id="film-symbol" d="M5 2L18 10 5 18Z"/></svg>
+          <span id="film-action">Putar film</span>
+        </button>
+        <input type="range" id="film-scrub" min="0" max="30" value="0" step="0.1" aria-label="Posisi film"/>
+        <span class="film-time"><span id="elapsed">0:00</span> / 0:30</span>
+        <button type="button" id="film-reset" aria-label="Putar dari awal" title="Putar dari awal">
+          <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none">
+            <path d="M4 12a8 8 0 1 0 3-6L4 9m0-6v6h6"/>
+          </svg>
+        </button>
+      </div>
     </div>
-    <div id="theater-screen" aria-live="polite">
-      <p>Menyiapkan layar…</p>
+    <div id="video-view" hidden>
+      <div id="theater-screen" aria-live="polite"></div>
+      <div class="now-playing">
+        <h2 id="current-title"></h2>
+        <button id="back-film" type="button">Kembali ke film kita</button>
+      </div>
     </div>
+  </section>
+
+  <section class="local-reel" aria-labelledby="local-heading">
+    <div>
+      <h2 id="local-heading">Video pilihan ayang</h2>
+      <p>Video hanya diputar di perangkat ini. Tidak ada yang diunggah.</p>
+    </div>
+    <input type="file" id="local-videos" accept="video/*" multiple hidden/>
+    <button id="pick-local" class="primary" type="button">Pilih video</button>
+    <p id="local-status" class="status" role="status"></p>
+    <ul id="local-list" class="video-list" aria-label="Video dari perangkat"></ul>
+    <button id="clear-local" type="button" hidden>Kosongkan daftar lokal</button>
+  </section>
+
+  <div id="shared-videos" hidden>
+    <section class="panel" aria-labelledby="playlist-title">
+      <h2 id="playlist-title" tabindex="-1">Video album bersama</h2>
+      <p id="playlist-status" class="status" role="status">Memuat video…</p>
+      <button id="retry" hidden>Coba lagi</button>
+      <ul id="playlist" class="video-list"></ul>
+      <details id="archive" hidden>
+        <summary id="archive-summary">Arsip video</summary>
+        <ul id="archived-videos" class="video-list"></ul>
+      </details>
+    </section>
+    <section class="panel" aria-labelledby="upload-title">
+      <h2 id="upload-title">Unggah ke album bersama</h2>
+      <label id="upload-zone" for="file-input">
+        Pilih atau seret video ke sini<br/>Bisa beberapa video sekaligus, ayang.
+        <input type="file" id="file-input" multiple accept="video/*"/>
+      </label>
+      <ul id="queue" aria-label="Antrean unggahan"></ul>
+      <div class="fields">
+        <label>Nama video (opsional)<input id="inp-name" placeholder="Gunakan nama berkas"/></label>
+        <label>Keterangan (opsional)<input id="inp-caption"/></label>
+      </div>
+      <p id="upload-status" class="status" role="status"></p>
+      <div class="actions">
+        <button class="primary" id="upload" disabled>Unggah video</button>
+        <button id="stop" hidden>Hentikan antrean</button>
+      </div>
+    </section>
   </div>
-  <section class="panel" aria-labelledby="playlist-title">
-    <h2 id="playlist-title" tabindex="-1">Daftar putar</h2>
-    <p id="playlist-status" class="status" role="status">Memuat video…</p>
-    <button id="retry" hidden>Coba lagi</button>
-    <ul id="playlist" class="video-list"></ul>
-    <details id="archive" hidden>
-      <summary id="archive-summary">Arsip video</summary>
-      <ul id="archived-videos" class="video-list"></ul>
-    </details>
-  </section>
-  <section class="panel" aria-labelledby="upload-title">
-    <h2 id="upload-title">Tambah video</h2>
-    <label id="upload-zone" for="file-input">
-      Pilih atau seret video ke sini<br/>Bisa beberapa video sekaligus, ayang.
-      <input type="file" id="file-input" multiple accept="video/*"/>
-    </label>
-    <ul id="queue" aria-label="Antrean unggahan"></ul>
-    <div class="fields">
-      <label>Nama video (opsional)<input id="inp-name" placeholder="Gunakan nama berkas"/></label>
-      <label>Keterangan (opsional)<input id="inp-caption"/></label>
-    </div>
-    <p id="upload-status" class="status" role="status"></p>
-    <div class="actions">
-      <button class="primary" id="upload" disabled>Unggah video</button>
-      <button id="stop" hidden>Hentikan antrean</button>
-    </div>
-  </section>
 </main>
 
 <button class="music-btn" id="musicBtn" aria-label="Putar musik">
   <span class="eq paused" id="eq" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
 </button>
-<script src="../shared.js"></script>
+<script src="../shared.js?v=album6"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../access.js"></script>
-<script src="videos.js"></script>
+<script src="../access.js?v=album6"></script>
+<script src="film.js?v=album6"></script>
+<script src="videos.js?v=album6"></script>
 </body>
 </html>

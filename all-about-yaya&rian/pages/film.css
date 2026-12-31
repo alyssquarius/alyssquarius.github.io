@@ -1,0 +1,139 @@
+/* A perforated film strip separates the silent animation from the album navigation. */
+body[data-page=videos] {
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --blush: #e8b0ad;
+}
+.ch-page-label {
+  font-size: .72rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .85rem;
+}
+.ch-page-title {
+  font: 300 clamp(2.45rem,6vw,4.2rem)/1.04 var(--serif);
+  color: var(--cream);
+}
+.ch-page-title em { color: var(--gold-light); }
+.invitation {
+  font: italic 400 clamp(1.18rem,3.7vw,1.5rem)/1.35 var(--serif);
+  margin: .95rem 0 1.8rem;
+}
+.theater {
+  position: relative;
+  background: #100e18;
+  border: 1px solid var(--line);
+}
+.theater::before, .theater::after {
+  content: '';
+  display: block;
+  margin: 6px 8px;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #79604d 0 7px, transparent 7px 15px);
+  opacity: .68;
+}
+#film-scene, #theater-screen {
+  position: relative;
+  display: grid;
+  align-items: center;
+  background: #120e1b;
+  isolation: isolate;
+}
+#film-scene {
+  aspect-ratio: 6/5;
+  overflow: hidden;
+  background: #322436;
+}
+#lake { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+#film-words {
+  position: absolute;
+  top: 31%;
+  transform: translateY(-50%);
+  left: 6%;
+  width: 64%;
+  text-shadow: 0 1px 5px #280f26, 0 0 22px #241631;
+}
+#film-title {
+  font: italic 400 clamp(1.8rem,7.6vw,4.5rem)/1.12 var(--serif);
+  color: #fff7e3;
+}
+#film-date {
+  margin-top: .5rem;
+  color: #f5dbb2;
+  font-size: clamp(.64rem,1.6vw,.88rem);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+#film-words .line {
+  font: italic 400 clamp(1.16rem,4.95vw,2.55rem)/1.12 var(--serif);
+  color: #fff7e3;
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.film-controls, .now-playing {
+  display: flex;
+  align-items: center;
+  padding: .25rem .45rem;
+  gap: .5rem;
+  background: var(--mid);
+}
+.film-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  background: transparent;
+  border: 0;
+  padding: .45rem;
+  min-width: 44px;
+}
+.film-controls button:not(:disabled):hover { color: white; }
+.film-controls svg { width: 20px; height: 20px; }
+#film-toggle svg { fill: currentColor; width: 16px; }
+#film-toggle {
+  color: var(--cream);
+  white-space: nowrap;
+  font-size: .93rem;
+  min-width: 6.5rem;
+  justify-content: flex-start;
+}
+#film-scrub {
+  accent-color: var(--blush);
+  padding: 0;
+  min-width: 2rem;
+  width: 100%;
+  flex: 1;
+  cursor: pointer;
+}
+.film-time { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--cream); font-size: .84rem; }
+#theater-screen { background: #08060a; aspect-ratio: 16/9; text-align: center; }
+#theater-screen p { padding: 1rem; }
+#theater-screen video { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
+.now-playing { flex-wrap: wrap; justify-content: space-between; padding: .75rem; }
+#current-title { font: 400 1.1rem/1.4 var(--serif); }
+.local-reel, .panel { margin-top: 2rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.local-reel { display: grid; grid-template-columns: 1fr; align-items: center; }
+.local-reel h2, .panel h2 { color: var(--cream); font: 400 1.72rem/1.2 var(--serif); }
+.local-reel p { font-size: .97rem; line-height: 1.5; color: #cabfce; margin-top: .42rem; }
+.local-reel button { justify-self: start; }
+.local-reel > button { margin-top: 1rem; }
+#local-status, #local-list { grid-column: 1/-1; }
+#local-list:not(:empty) { margin-top: .5rem; }
+#local-status:empty { margin: 0; }
+.primary { padding: .65rem 1.4rem; background: transparent; }
+.primary:hover:not(:disabled) { background: var(--gold); color: var(--deep); }
+.panel h2 { margin-bottom: 1rem; }
+@media (min-width: 520px) {
+  #film-scene { aspect-ratio: 16/9; }
+  #film-words { left: 8%; width: 59%; }
+  .film-controls { gap: 1rem; padding: .4rem .9rem; }
+  #film-toggle { font-size: 1rem; min-width: 7rem; }
+  .local-reel { grid-template-columns: minmax(0,1fr) auto; column-gap: 1rem; }
+  #pick-local { margin-top: 0; }
+}
+@media (max-width: 370px) {
+  .film-controls { gap: .25rem; padding-inline: .15rem; }
+  #film-toggle { min-width: 5.4rem; padding-inline: .2rem; gap: .2rem; font-size: .86rem; }
+  .film-time { font-size: .77rem; }
+}

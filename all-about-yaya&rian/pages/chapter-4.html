@@ -138,8 +138,27 @@ html.ticket-open,html.ticket-open body{overflow:hidden;overscroll-behavior:none;
   .ticket-info{padding:.8rem 1rem;gap:.6rem;}
 }
 @media(max-width:340px){.heart-line{display:none;}}
+
+.pick-wrap { text-align:center; margin:-.65rem auto 2.1rem; }
+#pick-coupon {
+  display:inline-flex; align-items:center; gap:.75rem; min-height:46px; color:#f4d5ce;
+  background:#341d2b; border:1px solid #a35f71; padding:.55rem 1.35rem;
+  transition:background-color .25s,border-color .25s;
+}
+#pick-coupon:hover { background:#502738; border-color:#e39b9d; }
+#pick-coupon svg { color:#edaaaa; }
+.pick-wrap p { margin:.7rem auto 0; max-width:52ch; text-wrap:balance; color:#bdb1c2; font-size:.84rem; }
+#pick-coupon:disabled { opacity:.6; }
+.ticket-modal.surprise .ticket-top { background:linear-gradient(135deg,#321828,#532637); }
+.ticket-modal.surprise .ticket-cinema { color:#ffd2c2; }
+@media(prefers-reduced-motion:no-preference) {
+  #pick-coupon:is(:hover,:focus-visible) svg { animation:sway .55s ease; }
+  @keyframes sway { 25% {transform:rotate(-13deg)} 75% {transform:rotate(11deg)} }
+  .ticket-modal.surprise[open] .ticket-icon { animation:unbox .55s ease-out; }
+  @keyframes unbox { from {transform:scale(.4) rotate(-26deg);opacity:.3} 65% {transform:scale(1.12) rotate(6deg)} }
+}
 </style>
-<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="../shared.css?v=album6">
 </head>
 <body data-page="coupons">
 <div class="cursor" id="cursor"></div>
@@ -159,6 +178,15 @@ html.ticket-open,html.ticket-open body{overflow:hidden;overscroll-behavior:none;
   <p class="coupon-intro">Tiap kupon bisa dipakai lagi 30 hari setelah diklaim, ayang ✦</p>
   <p id="coupon-summary" role="status" tabindex="-1">Memuat kupon…</p>
   <button id="coupon-retry" class="coupon-btn" hidden>Coba lagi</button>
+  <div class="pick-wrap" id="pick-wrap" hidden>
+    <button type="button" id="pick-coupon" aria-haspopup="dialog">
+      <svg aria-hidden="true" width="23" height="23" viewBox="0 0 28 28" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round">
+        <path d="M3 10h22v5H3zM5 15v10h18V15M14 10v15M14 10C2 10 4-1 10 4q3 2 4 6c12 0 10-11 4-6q-3 2-4 6Z"/>
+      </svg>
+      Pilihkan satu, Rian
+    </button>
+    <p>Kupon baru terpakai setelah ayang menekan “Klaim Sekarang”.</p>
+  </div>
   <div class="coupon-grid" id="coupon-grid" aria-busy="true"></div>
 </main>
 
@@ -186,7 +214,7 @@ html.ticket-open,html.ticket-open body{overflow:hidden;overscroll-behavior:none;
   <div class="ticket">
     <div class="ticket-scroll" tabindex="0" autofocus aria-label="Rincian tiket" role="region">
       <div class="ticket-top">
-        <div class="ticket-cinema">Yaya &amp; Rian Special Cinema</div>
+        <div class="ticket-cinema" id="cinema-name">Yaya &amp; Rian Special Cinema</div>
         <span class="ticket-icon" id="tkt-icon" aria-hidden="true"></span>
         <div class="ticket-valid">✦ Kupon Valid ✦</div>
         <h2 class="ticket-title" id="tkt-title"></h2>
@@ -218,9 +246,9 @@ html.ticket-open,html.ticket-open body{overflow:hidden;overscroll-behavior:none;
   </div>
 </button>
 
-<script src="../shared.js?v=rose1"></script>
+<script src="../shared.js?v=album6"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../access.js"></script>
-<script src="coupons.js"></script>
+<script src="../access.js?v=album6"></script>
+<script src="coupons.js?v=album6"></script>
 </body>
 </html>

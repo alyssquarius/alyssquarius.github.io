@@ -7,6 +7,12 @@
   const archiveView = byId('archiveView');
   const lightbox = byId('lightbox');
   const archiveButton = byId('archiveBtn');
+  const play = byId('playMemories');
+  const pause = byId('pauseMemories');
+  const interval = 5000;
+  lightbox.style.setProperty('--interval', interval + 'ms');
+  let slideshow = false;
+  let timer;
   const preview = byId('previewModal');
   const progress = byId('previewProgress');
   const count = byId('previewCount');
@@ -104,7 +110,10 @@
     archiveView.textContent = archived ? 'Kembali ke galeri' : Album.isPrivate() ? 'Arsip' : 'Foto tersembunyi';
     byId('exhibitTitle').textContent = !archived ? 'Foto-foto gemas kita' : Album.isPrivate() ? 'Arsip kita' : 'Disembunyikan di sini';
     byId('addBtn').hidden = archived;
-    document.querySelector('.upload-section').hidden = archived;
+    play.hidden = archived || photos.filter(p => p.url).length < 2;
+    pause.hidden = play.hidden;
+    if (play.hidden) setPlayback(false);
+    byId('cameraPicker').hidden = archived;
     const failed = photos.some(photo => !photo.url);
     if (failed) warning = 'Ada foto yang belum bisa dimuat.';
     const empty = archived ? 'Tidak ada lagi foto di sini.' : 'Galeri masih kosong. Pilih “Tambah foto” untuk mulai.';
@@ -172,25 +181,65 @@
     img.hidden = !photo.url;
     img.alt = photoName(photo);
     img.onerror = () => {
+      setPlayback(false);
       img.hidden = true;
       byId('lb-error').textContent = 'Foto belum bisa dibuka. Coba muat ulang galeri.';
     };
-    if (photo.url) img.src = photo.url;
-    else img.removeAttribute('src');
+    if (photo.url) {
+      if (img.getAttribute('src') !== photo.url) {
+        img.src = photo.url;
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          img.animate?.([{opacity:.3}, {opacity:1}],{duration:450, easing:'ease-out'});
+        }
+      }
+    } else {
+      img.removeAttribute('src');
+      setPlayback(false);
+    }
     byId('lb-cap').textContent = [photo.title, photo.caption].filter(Boolean).join('\n');
     byId('lb-counter').textContent = (index + 1) + ' / ' + photos.length;
     byId('prevBtn').disabled = byId('nextBtn').disabled = photos.length < 2;
     archiveButton.textContent = archived ? 'Tampilkan kembali' : Album.isPrivate() ? 'Arsipkan' : 'Sembunyikan di sini';
   }
 
-  function navigate(delta) {
-    if (changing || !photos.length) return;
-    const i = photos.findIndex(p => p.id === selectedId);
-    selectedId = photos[(i + delta + photos.length) % photos.length].id;
-    showPhoto();
+  function setPlayback(playing) {
+    clearTimeout(timer);
+    slideshow = playing && lightbox.open && !play.hidden && !document.hidden;
+    pause.textContent = slideshow ? 'Jeda tayangan' : 'Putar otomatis';
+    lightbox.classList.toggle('playing', slideshow);
+    byId('lb-cap').setAttribute('aria-live',slideshow ? 'off' : 'polite');
+    if (!slideshow) return;
+    const clock = lightbox.querySelector('.slide-clock');
+    clock.getAnimations?.({subtree:true}).forEach(animation => { animation.currentTime = 0; });
+    timer = setTimeout(() => navigate(1,true), interval);
   }
 
+  function navigate(delta, automatic = false) {
+    if (changing || !photos.length || !lightbox.open) return;
+    const items = automatic ? photos.filter(p => p.url) : photos;
+    if (items.length < 2) return setPlayback(false);
+    const i = items.findIndex(p => p.id === selectedId);
+    selectedId = items[(i + delta + items.length) % items.length].id;
+    showPhoto();
+    setPlayback(automatic && slideshow);
+  }
+
+  play.onclick = () => {
+    const first = photos.find(p => p.url);
+    if (play.hidden || !first || changing) return;
+    selectedId = first.id;
+    showPhoto();
+    lightbox.showModal();
+    setPlayback(true);
+    pause.focus({preventScroll:true});
+  };
+  pause.onclick = () => setPlayback(!slideshow);
+  lightbox.addEventListener('close', () => setPlayback(false));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) setPlayback(false); });
+  window.addEventListener('pagehide', () => setPlayback(false));
+
   async function toggleArchive() {
+    setPlayback(false);
     const photo = photos.find(p => p.id === selectedId);
     if (!photo || changing) return;
     const privateMode = Album.isPrivate();
@@ -199,7 +248,7 @@
     const scope = privateMode ? 'di album bersama' : 'hanya di perangkat ini';
     if (!confirm(action + ' “' + photoName(photo) + '” ' + scope + '? Foto asli tetap tersimpan.')) return;
     changing = true;
-    archiveButton.disabled = byId('prevBtn').disabled = byId('nextBtn').disabled = true;
+    pause.disabled = archiveButton.disabled = byId('prevBtn').disabled = byId('nextBtn').disabled = true;
     try {
       if (privateMode) {
         const ok = restoring ? await Album.restore(table, photo.id) : await Album.archive(table, photo.id);
@@ -223,7 +272,7 @@
       notice(message, true);
     } finally {
       changing = false;
-      archiveButton.disabled = false;
+      pause.disabled = archiveButton.disabled = false;
       byId('prevBtn').disabled = byId('nextBtn').disabled = photos.length < 2;
     }
   }
@@ -377,24 +426,37 @@
   preview.oncancel = e => { e.preventDefault(); cancelQueue(); };
   preview.onclick = e => { if (e.target === preview) cancelQueue(); };
   submit.onclick = uploadAll;
-  for (const [buttonId, inputId] of [['galleryPicker', 'file-gallery'], ['cameraPicker', 'file-camera']]) {
+  for (const [buttonId, inputId] of [['addBtn', 'file-gallery'], ['cameraPicker', 'file-camera']]) {
     const input = byId(inputId);
     byId(buttonId).onclick = () => input.click();
     input.onchange = () => { collect(input.files); input.value = ''; };
   }
-  const zone = byId('drop-zone');
-  byId('addBtn').onclick = zone.onclick = () => byId('file-gallery').click();
-  zone.ondragover = event => { event.preventDefault(); zone.classList.add('dragging'); };
-  zone.ondragleave = () => zone.classList.remove('dragging');
-  zone.ondrop = event => {
+  function canDrop() {
+    return !archived && !byId('addBtn').disabled && !lightbox.open && !preview.open && !uploading;
+  }
+  const stopDrag = () => document.body.classList.remove('dragging');
+  document.addEventListener('dragover', event => {
+    if (!event.dataTransfer?.types.includes('Files')) return;
     event.preventDefault();
-    zone.classList.remove('dragging');
-    collect(event.dataTransfer.files);
-  };
+    const allowed = canDrop();
+    event.dataTransfer.dropEffect = allowed ? 'copy' : 'none';
+    document.body.classList.toggle('dragging', allowed);
+  });
+  document.addEventListener('dragleave', event => {
+    if (!event.relatedTarget) stopDrag();
+  });
+  window.addEventListener('blur', stopDrag);
+  document.addEventListener('dragend', stopDrag);
+  document.addEventListener('drop', event => {
+    stopDrag();
+    if (!event.dataTransfer?.files.length) return;
+    event.preventDefault();
+    if (canDrop()) collect(event.dataTransfer.files);
+  });
 
   Album.ready(() => {
     byId('addBtn').disabled = false;
-    document.querySelector('.upload-section').hidden = false;
+    byId('cameraPicker').disabled = false;
     load();
     const refresh = () => {
       clearTimeout(refreshTimer);

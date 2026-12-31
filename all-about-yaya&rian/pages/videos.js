@@ -2,6 +2,13 @@
   'use strict';
   const byId = id => document.getElementById(id);
   const sb = Album.client;
+  const film = byId('film');
+  const videoView = byId('video-view');
+  const localFiles = byId('local-videos');
+  const localList = byId('local-list');
+  const clearLocal = byId('clear-local');
+  const localStatus = byId('local-status');
+  let localUrl = null;
   const table = 'theater_videos';
   const bucket = 'videos';
   const screen = byId('theater-screen');
@@ -25,24 +32,53 @@
     return node;
   }
 
-  function clearPlayer(text) {
+  function clearPlayer() {
     playbackRequest++;
     selectedId = null;
-    screen.querySelector('video')?.pause();
-    screen.replaceChildren(element('p', text));
-    list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    const player = screen.querySelector('video');
+    if (player) {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+    }
+    if (localUrl) URL.revokeObjectURL(localUrl);
+    localUrl = null;
+    screen.replaceChildren();
+    for (const group of [list, localList]) {
+      group.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    }
   }
 
-  async function play(row, button) {
-    clearPlayer('Menyiapkan video…');
+  function backToFilm() {
+    clearPlayer();
+    videoView.hidden = true;
+    film.hidden = false;
+    AlbumFilm.resize();
+  }
+
+  // Local files stay in memory. Only shared media uses Supabase URLs.
+  async function play(row, button, local = false) {
+    if (!local && !Album.isPrivate()) return;
+    clearPlayer();
+    AlbumFilm.pause();
+    film.hidden = true;
+    videoView.hidden = false;
+    byId('current-title').textContent = row.name || 'Video';
+    screen.replaceChildren(element('p','Menyiapkan video…'));
     const request = playbackRequest;
-    selectedId = row.id;
-    button.setAttribute('aria-current', 'true');
+    if (!local) selectedId = row.id;
+    button.setAttribute('aria-current','true');
     const failed = () => {
-      if (request === playbackRequest) clearPlayer('Video belum bisa diputar. Pilih lagi di daftar putar untuk mencoba ulang.');
+      if (request !== playbackRequest) return;
+      clearPlayer();
+      screen.replaceChildren(element('p', local
+        ? 'Video ini belum bisa diputar di browser. Coba berkas lain, ya.'
+        : 'Video belum bisa diputar. Pilih lagi di daftar putar untuk mencoba ulang.'));
+      byId('back-film').focus({preventScroll:true});
     };
     try {
-      const url = await Album.mediaUrl(bucket, row.src);
+      if (local) localUrl = URL.createObjectURL(row);
+      const url = local ? localUrl : await Album.mediaUrl(bucket, row.src);
       if (request !== playbackRequest) return;
       const player = element('video');
       player.controls = true;
@@ -51,7 +87,7 @@
       player.onerror = failed;
       player.src = url;
       screen.replaceChildren(player);
-      screen.scrollIntoView({ block: 'nearest' });
+      videoView.scrollIntoView({ block: 'nearest' });
       player.focus({ preventScroll: true });
       player.play().catch(() => {
         if (request === playbackRequest) showToast('Tekan putar di layar video.');
@@ -59,6 +95,41 @@
     } catch {
       failed();
     }
+  }
+
+  function setupLocal() {
+    const picker = byId('pick-local');
+    byId('back-film').onclick = () => {
+      backToFilm();
+      byId('film-toggle').focus();
+    };
+    picker.onclick = () => localFiles.click();
+    localFiles.onchange = () => {
+      const files = Array.from(localFiles.files);
+      localFiles.value = '';
+      if (!files.length) return;
+      const usable = files.filter(file => file.size && file.type.startsWith('video/'));
+      for (const file of usable) {
+        const li = element('li');
+        const action = element('button', file.name);
+        action.className = 'track';
+        action.setAttribute('aria-label', 'Putar ' + file.name);
+        action.onclick = () => play(file, action, true);
+        li.append(action);
+        localList.append(li);
+      }
+      clearLocal.hidden = !localList.childElementCount;
+      localStatus.textContent = (usable.length ? 'Pilih judul untuk memutar. Daftar ini hilang saat halaman dimuat ulang.' : '')
+        + (files.length > usable.length ? ' Berkas kosong atau selain video dilewati.' : '');
+    };
+    clearLocal.onclick = () => {
+      if (localUrl) backToFilm();
+      localList.replaceChildren();
+      clearLocal.hidden = true;
+      localStatus.textContent = 'Daftar dikosongkan. Berkas asli tetap ada di perangkatmu.';
+      picker.focus({preventScroll:true});
+    };
+    window.addEventListener('pagehide', () => { if (!videoView.hidden) backToFilm(); });
   }
 
   async function toggleArchive(row, button) {
@@ -72,7 +143,7 @@
     try {
       const result = restore ? await Album.restore(table, row.id) : await Album.archive(table, row.id);
       if (!result) throw new Error('Perubahan belum tersimpan');
-      if (!restore && row.id === selectedId) clearPlayer('Pilih video dari daftar putar.');
+      if (!restore && row.id === selectedId) backToFilm();
       showToast(restore ? 'Video kembali ke daftar putar.' : 'Video tersimpan di arsip.');
     } catch {
       showToast('Perubahan belum bisa dipastikan. Periksa kembali daftar video.');
@@ -118,9 +189,7 @@
       if (error || !data) throw error;
       const active = data.filter(row => !row.archived_at);
       const archived = data.filter(row => row.archived_at);
-      if (!active.some(row => row.id === selectedId)) {
-        clearPlayer(active.length ? 'Pilih video dari daftar putar.' : 'Unggah video di bawah untuk mulai menonton ✦');
-      }
+      if (selectedId !== null && !active.some(row => row.id === selectedId)) backToFilm();
       list.replaceChildren(...active.map(track));
       byId('archived-videos').replaceChildren(...archived.map(track));
       byId('archive').hidden = !archived.length;
@@ -128,7 +197,6 @@
       status.textContent = active.length ? '' : 'Belum ada video di daftar putar.';
     } catch {
       if (request !== loadRequest) return;
-      if (selectedId === null) clearPlayer('Daftar video belum bisa diperbarui.');
       status.textContent = 'Periksa koneksi dan coba muat lagi.';
       retry.hidden = false;
     }
@@ -225,6 +293,10 @@
   }
 
   Album.ready(() => {
+    AlbumFilm.init();
+    setupLocal();
+    if (!Album.isPrivate()) return;
+    byId('shared-videos').hidden = false;
     fileInput.onchange = () => { collect(fileInput.files); fileInput.value = ''; };
     zone.ondragover = event => { event.preventDefault(); if (!uploading) zone.classList.add('dragging'); };
     zone.ondragleave = () => zone.classList.remove('dragging');
@@ -241,6 +313,7 @@
     };
     retry.onclick = load;
     load();
+    if (typeof sb.channel !== 'function') return;
     let refresh;
     sb.channel('theater-realtime')
       .on('postgres_changes', { event: '*', schema: 'public', table }, () => {

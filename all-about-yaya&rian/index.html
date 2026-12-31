@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0E0B12"/>
 <title>All About — Yaya &amp; Rian</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Jost:wght@200;300;400&amp;display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="home.css"/>
-<link rel="stylesheet" href="shared.css"/>
+<link rel="stylesheet" href="home.css?v=album6"/>
+<link rel="stylesheet" href="shared.css?v=album6"/>
 </head>
 <body data-page="home">
 <dialog class="play-prompt" id="playPrompt" aria-labelledby="cover-title">
@@ -45,10 +45,12 @@
     <svg class="love-line" viewBox="0 0 208 38" fill="none" aria-hidden="true">
       <path pathLength="1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" d="M2 22C53 13 84 9 111 31C96 20 84 11 92 6C98 2 104 10 104 15C108 3 120 1 121 9C122 16 112 23 106 29C95 38 89 33 102 27C135 11 160 16 206 14"/>
     </svg>
-    <nav class="shortcuts" aria-label="Bab yang sudah bisa dibuka">
-      <a href="pages/chapter-2.html">Galeri Kita</a>
+    <nav class="shortcuts" aria-label="Pintasan album">
+      <a href="pages/chapter-2.html">Galeri<span class="long-link"> Kita</span></a>
       <span aria-hidden="true">✦</span>
-      <a href="pages/chapter-4.html">Kupon Buat Ayang</a>
+      <a href="#chapters">Semua bab</a>
+      <span aria-hidden="true">✦</span>
+      <a href="pages/chapter-4.html">Kupon<span class="long-link"> Buat Ayang</span></a>
     </nav>
     <a class="scroll-hint" href="#together" aria-label="Gulir ke waktu kita bersama">
       <span lang="en">Scroll</span><span class="scroll-line"></span>
@@ -83,42 +85,60 @@
     <p class="section-label" lang="en">Together</p>
     <h2 class="section-title" id="chapter-title" tabindex="-1" lang="en">You can open any of them you want, <em>babygirl</em></h2>
     <div class="chapters-grid">
-      <article class="chapter-card locked">
-        <p class="ch-mood" lang="en">Feelings</p><span class="ch-num" aria-hidden="true">01</span>
+      <a href="pages/chapter-1.html" class="chapter-card">
+        <div class="ch-mood"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 33C15 29 5 22 5 14A8 8 0 0 1 20 10A8 8 0 0 1 35 14C35 20 29 26 20 33ZM2 20H12L15 15L19 25L22 19H38"/>
+        </svg><span lang="en">Feelings</span></div>
+        <span class="ch-num" aria-hidden="true">01</span>
         <h3 class="ch-title">Ungkapkan Perasaan</h3>
-        <p class="ch-desc">Tempat ayang atau Rian untuk mencurahkan perasaan, hehe.</p>
-        <span class="ch-open locked-badge">Terkunci</span>
-      </article>
+        <p class="ch-desc">Lagi kangen, senang, atau capek? Pilih rasanya, nanti Rian balas lewat kartu kecil.</p>
+        <span class="ch-open">Pilih perasaan <span aria-hidden="true">→</span></span>
+      </a>
       <a href="pages/chapter-2.html" class="chapter-card">
-        <p class="ch-mood" lang="en">Gallery</p><span class="ch-num" aria-hidden="true">02</span>
+        <div class="ch-mood"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M8 4L36 10L30 37L2 31ZM12 9L31 13L28 27L9 23ZM10 21L17 16L21 21L24 19L28 25M25 16a1.4 1.4 0 1 0 .1 0M11 28l9 2"/>
+        </svg><span lang="en">Gallery</span></div>
+        <span class="ch-num" aria-hidden="true">02</span>
         <h3 class="ch-title">Galeri Kita</h3>
-        <p class="ch-desc">Lihat lagi foto-foto gemas kita atau simpan yang baru, hihi.</p>
-        <span class="ch-open">✦ Open</span>
+        <p class="ch-desc">Simpan foto gemas kita atau putar lagi kenangan favorit ayang, satu per satu.</p>
+        <span class="ch-open">Lihat foto <span aria-hidden="true">→</span></span>
       </a>
-      <article class="chapter-card locked">
-        <p class="ch-mood" lang="en">Soft Talk</p><span class="ch-num" aria-hidden="true">03</span>
-        <h3 class="ch-title">Alasan</h3>
-        <p class="ch-desc">Semua alasan kenapa Rian bisa sayang banget sama ayang.</p>
-        <span class="ch-open locked-badge">Terkunci</span>
-      </article>
+      <a href="pages/chapter-3.html" class="chapter-card">
+        <div class="ch-mood"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 34Q4 20 5 12C5 3 16 3 20 11C24 3 35 3 35 12Q36 20 20 34ZM2 28L38 8M32 7L38 8L36 14M3 23L7 25L5 30"/>
+        </svg><span lang="en">Soft Talk</span></div>
+        <span class="ch-num" aria-hidden="true">03</span>
+        <h3 class="ch-title">10 Alasan Rian Sayang Yaya</h3>
+        <p class="ch-desc">Kalau ayang tanya “kenapa aku?”, Rian punya sepuluh jawaban. Mulai dari mana, ya?</p>
+        <span class="ch-open">Buka alasannya <span aria-hidden="true">→</span></span>
+      </a>
       <a href="pages/chapter-4.html" class="chapter-card">
-        <p class="ch-mood" lang="en">Coupon</p><span class="ch-num" aria-hidden="true">04</span>
+        <div class="ch-mood"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M3 9H37V16A4 4 0 0 0 37 24V31H3V24A4 4 0 0 0 3 16ZM27 9V11M27 15V17M27 21V23M27 27V31M16 25C3 16 14 12 16 18C18 12 29 16 16 25Z"/>
+        </svg><span lang="en">Coupon</span></div>
+        <span class="ch-num" aria-hidden="true">04</span>
         <h3 class="ch-title">Kupon Buat Ayang</h3>
-        <p class="ch-desc">Pilih yang ayang mau. Tiap kupon bisa dipakai lagi setelah 30 hari.</p>
-        <span class="ch-open">✦ Open</span>
+        <p class="ch-desc">Mau makan bareng atau minta peluk? Kalau bingung, biar Rian yang pilihkan, hihi.</p>
+        <span class="ch-open">Pilih kupon <span aria-hidden="true">→</span></span>
       </a>
-      <article class="chapter-card locked">
-        <p class="ch-mood" lang="en">Video</p><span class="ch-num" aria-hidden="true">05</span>
-        <h3 class="ch-title">Video Kebersamaan</h3>
-        <p class="ch-desc">Ayang atau Rian bisa simpan video kita di sini buat kenang-kenangan lucuk.</p>
-        <span class="ch-open locked-badge">Terkunci</span>
-      </article>
-      <article class="chapter-card locked">
-        <p class="ch-mood" lang="en">Letter</p><span class="ch-num" aria-hidden="true">06</span>
-        <h3 class="ch-title">Surat Buat Ayang Hihihihi</h3>
-        <p class="ch-desc">Yahahaha hayuk, kalau kepo buka aja yaa ayang :p</p>
-        <span class="ch-open locked-badge">Terkunci</span>
-      </article>
+      <a href="pages/chapter-5.html" class="chapter-card">
+        <div class="ch-mood"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M4 16H36V34H4ZM4 16L3 10L34 3L36 9ZM10 15L14 8M20 12L24 6M28 11L32 4M17 21L25 25L17 29Z"/>
+        </svg><span lang="en">Cinema</span></div>
+        <span class="ch-num" aria-hidden="true">05</span>
+        <h3 class="ch-title">Bioskop Kita</h3>
+        <p class="ch-desc">Sudah Rian siapin satu film kecil buat berdua. Ayang juga bisa putar video sendiri.</p>
+        <span class="ch-open">Masuk bioskop <span aria-hidden="true">→</span></span>
+      </a>
+      <a href="pages/chapter-6.html" class="chapter-card">
+        <div class="ch-mood"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M3 9H37V32H3ZM3 10L16 20M37 10L24 20M4 31L15 21M36 31L25 21M20 25C9 18 19 15 20 20C22 15 31 18 20 25Z"/>
+        </svg><span lang="en">Letter</span></div>
+        <span class="ch-num" aria-hidden="true">06</span>
+        <h3 class="ch-title">Surat untuk Yaya</h3>
+        <p class="ch-desc">Ada yang pengin Rian bilang pelan-pelan. Buka segelnya kalau ayang sudah siap, ya.</p>
+        <span class="ch-open">Buka surat <span aria-hidden="true">→</span></span>
+      </a>
     </div>
     <a class="back-top" href="#top" aria-label="Kembali ke awal album">
       <span aria-hidden="true">↑</span> Kembali ke atas
@@ -130,7 +150,7 @@
   <span class="eq paused" id="eq" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
 </button>
 
-<script src="shared.js?v=rose1"></script>
-<script src="home.js?v=rose1"></script>
+<script src="shared.js?v=album6"></script>
+<script src="home.js?v=album6"></script>
 </body>
 </html>

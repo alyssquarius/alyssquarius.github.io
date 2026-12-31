@@ -99,6 +99,35 @@
     else el.classList.add('revealed');
   });
 
+  // Keep navigation inside the album, even when a chapter is opened by a direct link.
+  const chapters = [
+    ['capsule','Perasaan'], ['gallery','Galeri Kita'], ['reasons','10 Alasan'],
+    ['coupons','Kupon'], ['videos','Bioskop Kita'], ['letter','Surat Rian']
+  ];
+  const current = chapters.findIndex(([key]) => key === document.body.dataset.page);
+  if (current >= 0) {
+    const nav = document.createElement('nav');
+    nav.className = 'chapter-turn';
+    nav.setAttribute('aria-label','Jelajahi album');
+    const link = (i, direction) => {
+      const a = document.createElement('a');
+      const inside = Boolean(chapters[i]);
+      a.href = inside ? 'chapter-' + (i+1) + '.html' : '../index.html#top';
+      const hint = document.createElement('span');
+      hint.textContent = direction;
+      const name = document.createElement('strong');
+      name.textContent = inside ? chapters[i][1] : 'Beranda';
+      a.append(hint,name);
+      return a;
+    };
+    const counter = document.createElement('a');
+    counter.href = '../index.html#chapters';
+    counter.setAttribute('aria-label','Bab ' + (current+1) + ' dari 6. Buka daftar bab');
+    counter.textContent = '0' + (current+1) + ' / 06';
+    nav.append(link(current-1,'← Kembali'),counter,link(current+1, current===5?'Ke awal ↗':'Lanjut →'));
+    document.querySelector('main').append(nav);
+  }
+
   const button = byId('musicBtn'), eq = byId('eq');
   const pref = 'yr.music';
   const remember = on => { try { sessionStorage.setItem(pref, on ? 'on' : 'off'); } catch {} };

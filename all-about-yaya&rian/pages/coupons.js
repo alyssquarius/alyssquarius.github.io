@@ -19,6 +19,12 @@
   const template = document.getElementById('coupon-template');
   const ticket = document.getElementById('ticketModal');
   const confirm = ticket.querySelector('.btn-claim');
+  const pick = document.getElementById('pick-coupon');
+  const pickWrap = document.getElementById('pick-wrap');
+  const cinema = document.getElementById('cinema-name');
+  const defaultHeading = cinema.textContent;
+  let lastPick = null;
+  let surprise = false;
   let selected = null;
   let busy = false;
   let loaded = false;
@@ -78,6 +84,8 @@
       expiryTimer = setTimeout(render, Math.min(earliest - now + 100, 2147483647));
     }
     if (busy || !loaded) return;
+    pickWrap.hidden = available === 0;
+    pick.disabled = available === 0;
     summary.textContent = available + ' dari ' + coupons.length + ' kupon bisa dipakai sekarang';
     if (ticket.open && nextUse(selected) > now) {
       ticket.close();
@@ -85,9 +93,22 @@
     }
   }
 
-  function openTicket(index) {
+  // Drawing a ticket is a preview only. The existing confirmation still handles all claims.
+  pick.addEventListener('click', () => {
+    if (busy || !loaded || ticket.open) return;
+    const available = coupons.map((_,i) => i).filter(i => nextUse(i) <= Date.now());
+    if (!available.length) return render();
+    const pool = available.length > 1 ? available.filter(i => i !== lastPick) : available;
+    lastPick = pool[Math.floor(Math.random() * pool.length)];
+    openTicket(lastPick, true);
+  });
+
+  function openTicket(index, fromPick = false) {
     if (busy || !loaded || ticket.open || nextUse(index) > Date.now()) return;
     selected = index;
+    surprise = fromPick;
+    cinema.textContent = fromPick ? '♡ Pilihan Rian untuk Yaya ♡' : defaultHeading;
+    ticket.classList.toggle('surprise', fromPick);
     const coupon = coupons[index];
     const now = Date.now();
     document.getElementById('tkt-icon').textContent = coupon.icon;
@@ -126,12 +147,15 @@
   });
   ticket.addEventListener('close', () => {
     document.documentElement.classList.remove('ticket-open');
-    if (selected !== null && !grid.hidden) focusCard(selected);
+    if (surprise && !pick.disabled && !pickWrap.hidden) pick.focus({preventScroll:true});
+    else if (selected !== null && !grid.hidden) focusCard(selected);
+    surprise = false;
     selected = null;
   });
 
   function showError(message) {
     loaded = false;
+    pickWrap.hidden = true;
     if (ticket.open) ticket.close();
     grid.hidden = true;
     grid.setAttribute('aria-busy', 'false');
@@ -181,6 +205,7 @@
   async function sync(index = null) {
     if (busy) return;
     busy = true;
+    pick.disabled = true;
     const wasRetry = !retry.hidden;
     retry.hidden = true;
     grid.setAttribute('aria-busy', 'true');
